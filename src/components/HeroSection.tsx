@@ -1,6 +1,5 @@
 
 import { motion, useReducedMotion } from 'framer-motion';
-import { businessConfig } from '@/config/business';
 import {
   staggerContainer,
   fadeUp,
@@ -26,43 +25,43 @@ export default function HeroSection() {
           aria-hidden="true"
         >
           <path
-            className="top-wave-navy"
+            className="top-wave-yellow"
             d="M-300 0 H1740 V100
             C1500 165 1380 35 1200 95
             C1020 155 920 195 760 115
             C600 35 480 45 300 125
             C120 195 0 145 -300 100 Z"
-            fill="#10294F"
+            fill="#FFC400"
           />
           <path
-            className="top-wave-blue"
+            className="top-wave-orange"
             d="M-300 0 H1740 V65
             C1500 125 1380 5 1200 65
             C1020 125 920 160 760 85
             C600 5 480 15 300 90
             C120 155 0 105 -300 65 Z"
-            fill="#173D70"
+            fill="#FF6A00"
           />
         </svg>
 
         {/* ORNAMEN LINGKARAN */}
         <div className="hero-circle absolute right-[8%] top-[25%] h-24 w-24 md:h-36 md:w-36">
-          <div className="absolute inset-0 rounded-full border-2 border-[#173D70]/30" />
-          <div className="absolute inset-[18%] rounded-full border-2 border-[#10294F]/30" />
-          <div className="absolute left-1/2 top-0 h-full w-px bg-[#173D70]/30" />
-          <div className="absolute left-0 top-1/2 h-px w-full bg-[#10294F]/30" />
-          <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#173D70]/50" />
+          <div className="absolute inset-0 rounded-full border-2 border-[#FF6A00]/40" />
+          <div className="absolute inset-[18%] rounded-full border-2 border-[#FFC400]/60" />
+          <div className="absolute left-1/2 top-0 h-full w-px bg-[#FF6A00]/40" />
+          <div className="absolute left-0 top-1/2 h-px w-full bg-[#FFC400]/60" />
+          <div className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6A00]/70" />
         </div>
 
         {/* ORNAMEN KOTAK */}
-        <div className="hero-square absolute left-[7%] top-[48%] h-12 w-12 border-2 border-[#10294F]/30 md:h-20 md:w-20">
-          <div className="absolute inset-2 border border-[#173D70]/40" />
+        <div className="hero-square absolute left-[7%] top-[48%] h-12 w-12 border-2 border-[#FFC400]/70 md:h-20 md:w-20">
+          <div className="absolute inset-2 border border-[#FF6A00]/60" />
         </div>
 
         {/* ORNAMEN TAMBAHAN */}
-        <div className="absolute right-[25%] top-[18%] h-3 w-3 rounded-full bg-[#173D70]/35" />
-        <div className="absolute left-[35%] top-[38%] h-4 w-4 rounded-full bg-[#10294F]/20" />
-        <div className="absolute right-[15%] top-[58%] h-2 w-2 rounded-full bg-[#173D70]/35" />
+        <div className="absolute right-[25%] top-[18%] h-3 w-3 rounded-full bg-[#FFC400]/80" />
+        <div className="absolute left-[35%] top-[38%] h-4 w-4 rounded-full bg-[#FF6A00]/40" />
+        <div className="absolute right-[15%] top-[58%] h-2 w-2 rounded-full bg-[#FFC400]/80" />
 
         {/* GELOMBANG BAWAH */}
         <svg
@@ -72,7 +71,7 @@ export default function HeroSection() {
           aria-hidden="true"
         >
           <path
-            className="bottom-wave-navy"
+            className="bottom-wave-yellow"
             d="M-300 170
             C-180 95 -80 95 60 165
             C200 235 300 250 420 175
@@ -80,11 +79,11 @@ export default function HeroSection() {
             C900 220 1020 230 1140 150
             C1260 70 1380 100 1740 170
             L1740 320 L-300 320 Z"
-            fill="#10294F"
+            fill="#FFC400"
           />
 
           <path
-            className="bottom-wave-blue"
+            className="bottom-wave-orange"
             d="M-300 125
             C-180 50 -80 50 60 120
             C200 190 300 205 420 130
@@ -97,7 +96,7 @@ export default function HeroSection() {
             C660 115 540 125 420 200
             C300 275 200 260 60 190
             C-80 120 -180 120 -300 195 Z"
-            fill="#173D70"
+            fill="#FF6A00"
           />
         </svg>
       </div>
@@ -118,7 +117,7 @@ export default function HeroSection() {
           >
             <motion.img
               src="/hero-teknisi.png"
-              alt="Teknisi Jasa Service AC Panggilan PERATAMA JAYA TEKNIK"
+              alt="Teknisi ahli Fajar Jaya Service"
               className="block h-auto w-full max-w-[650px] object-contain"
               loading="eager"
               initial={reduceMotion ? false : { scale: 0.75, opacity: 0 }}
@@ -161,52 +160,60 @@ export default function HeroSection() {
         >
           <motion.h1
             variants={fadeUp}
-            className="heading-display text-balance text-[clamp(2rem,5.5vw,4.2rem)] font-bold leading-tight text-[#173653] uppercase"
+            className="heading-display text-balance text-[clamp(2rem,5.5vw,4.2rem)] font-bold leading-tight uppercase"
           >
-            JASA SERVICE AC PANGGILAN
+            <span className="text-[#173653]">
+              LAYANAN PERBAIKAN AC
+            </span>
+            {' '}
+            <span className="text-[#FF6A00]">
+              DENGAN TEKNISI AHLI DAN PROFESIONAL
+            </span>
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
             className="mt-4 max-w-xl text-[15px] leading-[1.8] text-[#60778D] md:text-base"
           >
-            {businessConfig.name} melayani jasa service AC
+            <strong className="text-[#173653]">Fajar Jaya Service</strong> melayani jasa perbaikan AC
             panggilan untuk rumah, apartemen, perkantoran,
-            dan tempat usaha. Kami menangani berbagai masalah AC,
-            mulai dari pemeriksaan, perawatan, hingga perbaikan
-            agar AC kembali bekerja dengan optimal.
+            toko, dan tempat usaha. Kami menangani berbagai
+            masalah AC, mulai dari AC tidak dingin, kebocoran,
+            suara berisik, hingga kerusakan komponen dengan
+            penanganan yang cepat, tepat, dan profesional.
           </motion.p>
 
           <motion.p
             variants={fadeUp}
             className="mt-3 max-w-xl text-[15px] leading-[1.8] text-[#60778D] md:text-base"
           >
-            Dengan teknisi berpengalaman dan pelayanan
-            profesional, kami mengutamakan ketelitian dalam
-            setiap pengerjaan untuk memberikan kenyamanan
-            dan kepuasan kepada pelanggan.
+            Didukung oleh teknisi ahli dan berpengalaman,
+            Fajar Jaya Service mengutamakan kualitas pengerjaan,
+            ketelitian, dan pelayanan profesional untuk
+            memberikan solusi perbaikan AC terbaik agar AC
+            kembali berfungsi optimal dan nyaman digunakan.
           </motion.p>
         </motion.div>
       </div>
 
       {/* ANIMASI GELOMBANG */}
       <style>{`
-        .top-wave-navy {
+        .top-wave-yellow {
           animation: topNavy 2.8s ease-in-out infinite alternate;
           transform-origin: center;
         }
 
-        .top-wave-blue {
+        .top-wave-orange {
           animation: topBlue 2.1s ease-in-out infinite alternate;
           transform-origin: center;
         }
 
-        .bottom-wave-navy {
+        .bottom-wave-yellow {
           animation: bottomNavy 2.7s ease-in-out infinite alternate;
           transform-origin: center;
         }
 
-        .bottom-wave-blue {
+        .bottom-wave-orange {
           animation: bottomBlue 2s ease-in-out infinite alternate;
           transform-origin: center;
         }
@@ -250,10 +257,10 @@ export default function HeroSection() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .top-wave-navy,
-          .top-wave-blue,
-          .bottom-wave-navy,
-          .bottom-wave-blue,
+          .top-wave-yellow,
+          .top-wave-orange,
+          .bottom-wave-yellow,
+          .bottom-wave-orange,
           .hero-circle,
           .hero-square {
             animation: none !important;
