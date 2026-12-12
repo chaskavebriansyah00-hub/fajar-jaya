@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ivory text-espresso font-body;
+    font-feature-settings: "kern";
+  }
+
+  ::selection {
+    @apply bg-bronze/25 text-espresso;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .editorial-label {
+    @apply font-body text-[11px] uppercase tracking-[0.25em] text-bronze font-semibold;
+  }
+
+  .container-editorial {
+    @apply mx-auto w-full max-w-editorial px-6 md:px-10 lg:px-16;
+  }
+
+  .heading-display {
+    font-family: '"Plus Jakarta Sans"', sans-serif;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #EAF5FF;
+}
+::-webkit-scrollbar-thumb {
+  background: #398BCB;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2B7AB8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
