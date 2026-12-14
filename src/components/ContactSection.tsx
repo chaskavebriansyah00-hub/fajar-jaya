@@ -36,9 +36,11 @@ const initialState: FormState = {
 };
 
 const serviceOptions = [
-  'Service Kulkas',
-  'Service Mesin Cuci',
-  'Service Pompa Air',
+  'Service AC',
+  'Perbaikan AC',
+  'Perawatan AC',
+  'Bongkar Pasang AC',
+  'Pemasangan AC',
   'Lainnya',
 ];
 
@@ -52,7 +54,9 @@ export default function ContactSection() {
   const validate = (state: FormState): FormErrors => {
     const e: FormErrors = {};
 
-    if (!state.name.trim()) e.name = 'Nama wajib diisi.';
+    if (!state.name.trim()) {
+      e.name = 'Nama wajib diisi.';
+    }
 
     if (!state.phone.trim()) {
       e.phone = 'Nomor telepon wajib diisi.';
@@ -61,8 +65,14 @@ export default function ContactSection() {
         'Format nomor telepon tidak valid. Contoh: 0812xxxxxxx atau 62812xxxxxxx.';
     }
 
-    if (!state.service) e.service = 'Pilih jenis layanan.';
-    if (!state.location.trim()) e.location = 'Kota atau wilayah wajib diisi.';
+    if (!state.service) {
+      e.service = 'Pilih jenis layanan.';
+    }
+
+    if (!state.location.trim()) {
+      e.location = 'Kota atau wilayah wajib diisi.';
+    }
+
     if (!state.complaint.trim()) {
       e.complaint = 'Jenis permasalahan wajib diisi.';
     }
@@ -121,7 +131,8 @@ export default function ContactSection() {
       className="py-24 md:py-32 bg-espresso text-white relative overflow-hidden"
     >
       <div className="container-editorial relative grid lg:grid-cols-12 gap-12 lg:gap-20">
-        {/* Left info */}
+
+        {/* Informasi Kontak */}
         <motion.div
           variants={staggerContainer(0.1)}
           initial="hidden"
@@ -134,34 +145,48 @@ export default function ContactSection() {
             className="flex items-center gap-3 mb-6"
           >
             <span className="h-px w-10 bg-bronze" />
-            <span className="editorial-label text-bronze">Kontak</span>
+            <span className="editorial-label text-bronze">
+              Kontak
+            </span>
           </motion.div>
 
           <motion.h2
             variants={slideLeft}
             className="heading-display text-balance text-[clamp(1.7rem,3.5vw,2.8rem)] text-white"
           >
-            Peralatan Rumah Bermasalah? Mari Konsultasikan.
+            AC Bermasalah? Mari Konsultasikan.
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
             className="mt-6 font-body text-[15px] leading-[1.75] text-white/65"
           >
-            Hubungi PERATAMA JAYA TEKNIK untuk mendiskusikan kebutuhan
-            perbaikan kulkas, mesin cuci, dan pompa air Anda.
+            Hubungi FAJAR JAYA SERVICE untuk konsultasi
+            kebutuhan service, perawatan, perbaikan,
+            pemasangan, serta bongkar pasang AC.
+            Kami siap membantu mengatasi berbagai
+            permasalahan AC di rumah, apartemen,
+            kantor, dan tempat usaha Anda.
           </motion.p>
 
-          <motion.div variants={fadeUp} className="mt-10 space-y-5">
+          <motion.div
+            variants={fadeUp}
+            className="mt-10 space-y-5"
+          >
             <div className="border-t border-white/15 pt-5">
-              <p className="editorial-label text-bronze">Nama Bisnis</p>
+              <p className="editorial-label text-bronze">
+                Nama Bisnis
+              </p>
+
               <p className="mt-2 font-serif text-lg text-white">
-                {businessConfig.name}
+                FAJAR JAYA SERVICE
               </p>
             </div>
 
             <div className="border-t border-white/15 pt-5">
-              <p className="editorial-label text-bronze">WhatsApp</p>
+              <p className="editorial-label text-bronze">
+                WhatsApp
+              </p>
 
               <a
                 href={businessConfig.whatsappUrl}
@@ -170,19 +195,22 @@ export default function ContactSection() {
                 onClick={(e) => {
                   e.preventDefault();
                   openWhatsApp(
-                    'Halo PERATAMA JAYA TEKNIK, saya ingin berkonsultasi mengenai layanan service.'
+                    'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service AC.'
                   );
                 }}
                 className="mt-2 inline-flex items-center gap-2 font-body text-lg text-white hover:text-bronze transition-colors"
               >
-                <Phone className="h-4 w-4" strokeWidth={1.5} />
+                <Phone
+                  className="h-4 w-4"
+                  strokeWidth={1.5}
+                />
                 {businessConfig.whatsappDisplay}
               </a>
             </div>
           </motion.div>
         </motion.div>
 
-        {/* Right form */}
+        {/* Formulir Kontak */}
         <motion.div
           variants={staggerContainer(0.08)}
           initial="hidden"
@@ -197,9 +225,13 @@ export default function ContactSection() {
             className="bg-white border border-beige p-7 md:p-9 rounded-modern-xl shadow-lg"
           >
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-5">
-              {/* Name */}
+
+              {/* Nama Pelanggan */}
               <motion.div variants={fadeUp}>
-                <label htmlFor="name" className="editorial-label text-bronze">
+                <label
+                  htmlFor="name"
+                  className="editorial-label text-bronze"
+                >
                   Nama Pelanggan
                 </label>
 
@@ -207,7 +239,9 @@ export default function ContactSection() {
                   id="name"
                   type="text"
                   value={form.name}
-                  onChange={(e) => handleChange('name', e.target.value)}
+                  onChange={(e) =>
+                    handleChange('name', e.target.value)
+                  }
                   onBlur={() => handleBlur('name')}
                   className={fieldClass('name')}
                   placeholder="Nama lengkap Anda"
@@ -221,9 +255,12 @@ export default function ContactSection() {
                 )}
               </motion.div>
 
-              {/* Phone */}
+              {/* Nomor Telepon */}
               <motion.div variants={fadeUp}>
-                <label htmlFor="phone" className="editorial-label text-bronze">
+                <label
+                  htmlFor="phone"
+                  className="editorial-label text-bronze"
+                >
                   Nomor Telepon
                 </label>
 
@@ -231,7 +268,9 @@ export default function ContactSection() {
                   id="phone"
                   type="tel"
                   value={form.phone}
-                  onChange={(e) => handleChange('phone', e.target.value)}
+                  onChange={(e) =>
+                    handleChange('phone', e.target.value)
+                  }
                   onBlur={() => handleBlur('phone')}
                   className={fieldClass('phone')}
                   placeholder="08xxxxxxxxxx"
@@ -245,16 +284,21 @@ export default function ContactSection() {
                 )}
               </motion.div>
 
-              {/* Service */}
+              {/* Pilihan Layanan */}
               <motion.div variants={fadeUp}>
-                <label htmlFor="service" className="editorial-label text-bronze">
+                <label
+                  htmlFor="service"
+                  className="editorial-label text-bronze"
+                >
                   Pilihan Layanan
                 </label>
 
                 <select
                   id="service"
                   value={form.service}
-                  onChange={(e) => handleChange('service', e.target.value)}
+                  onChange={(e) =>
+                    handleChange('service', e.target.value)
+                  }
                   onBlur={() => handleBlur('service')}
                   className={`${fieldClass('service')} cursor-pointer`}
                 >
@@ -281,7 +325,7 @@ export default function ContactSection() {
                 )}
               </motion.div>
 
-              {/* Location */}
+              {/* Kota atau Wilayah */}
               <motion.div variants={fadeUp}>
                 <label
                   htmlFor="location"
@@ -294,7 +338,9 @@ export default function ContactSection() {
                   id="location"
                   type="text"
                   value={form.location}
-                  onChange={(e) => handleChange('location', e.target.value)}
+                  onChange={(e) =>
+                    handleChange('location', e.target.value)
+                  }
                   onBlur={() => handleBlur('location')}
                   className={fieldClass('location')}
                   placeholder="Contoh: Tangerang Selatan"
@@ -308,8 +354,11 @@ export default function ContactSection() {
                 )}
               </motion.div>
 
-              {/* Complaint */}
-              <motion.div variants={fadeUp} className="sm:col-span-2">
+              {/* Jenis Permasalahan */}
+              <motion.div
+                variants={fadeUp}
+                className="sm:col-span-2"
+              >
                 <label
                   htmlFor="complaint"
                   className="editorial-label text-bronze"
@@ -321,10 +370,12 @@ export default function ContactSection() {
                   id="complaint"
                   type="text"
                   value={form.complaint}
-                  onChange={(e) => handleChange('complaint', e.target.value)}
+                  onChange={(e) =>
+                    handleChange('complaint', e.target.value)
+                  }
                   onBlur={() => handleBlur('complaint')}
                   className={fieldClass('complaint')}
-                  placeholder="Contoh: Kulkas tidak dingin"
+                  placeholder="Contoh: AC tidak dingin atau AC tidak menyala"
                 />
 
                 {errors.complaint && touched.complaint && (
@@ -335,8 +386,11 @@ export default function ContactSection() {
                 )}
               </motion.div>
 
-              {/* Message */}
-              <motion.div variants={fadeUp} className="sm:col-span-2">
+              {/* Pesan Tambahan */}
+              <motion.div
+                variants={fadeUp}
+                className="sm:col-span-2"
+              >
                 <label
                   htmlFor="message"
                   className="editorial-label text-bronze"
@@ -348,13 +402,17 @@ export default function ContactSection() {
                   id="message"
                   rows={3}
                   value={form.message}
-                  onChange={(e) => handleChange('message', e.target.value)}
+                  onChange={(e) =>
+                    handleChange('message', e.target.value)
+                  }
                   className={`${fieldClass('message')} resize-none`}
                   placeholder="Detail tambahan yang ingin disampaikan"
                 />
               </motion.div>
+
             </div>
 
+            {/* Tombol Kirim */}
             <motion.div
               variants={fadeUp}
               className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4"
@@ -368,6 +426,7 @@ export default function ContactSection() {
                   alt="WhatsApp"
                   className="h-4 w-4 object-contain"
                 />
+
                 Kirim Permintaan Service
               </button>
 
@@ -378,6 +437,7 @@ export default function ContactSection() {
             </motion.div>
           </motion.form>
         </motion.div>
+
       </div>
     </section>
   );
