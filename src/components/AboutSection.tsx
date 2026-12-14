@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Wallet,
 } from 'lucide-react';
-import { businessConfig } from '@/config/business';
 import { fadeUp, staggerContainer } from '@/utils/animations';
 
 function CountUp({
@@ -87,7 +86,7 @@ export default function AboutSection() {
     >
       <div className="container-editorial mx-auto grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
-        {/* FOTO */}
+        {/* FOTO DI ATAS PADA HP, DI KIRI PADA DESKTOP */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -117,7 +116,7 @@ export default function AboutSection() {
           >
             <span className="h-px w-12 bg-[#173D70]" />
             <p className="text-xs font-bold tracking-[0.22em] text-[#527894] md:text-sm">
-              FAJAR JAYA SERVICE
+              TENTANG KAMI
             </p>
           </motion.div>
 
@@ -132,7 +131,7 @@ export default function AboutSection() {
             variants={fadeUp}
             className="mt-5 text-[15px] leading-[1.9] text-[#60778D] md:text-base"
           >
-            {businessConfig.name} merupakan penyedia jasa service AC
+            FAJAR JAYA SERVICE merupakan penyedia jasa service AC
             panggilan untuk rumah, apartemen, perkantoran, dan tempat usaha.
             Kami melayani pemeriksaan, perawatan, serta perbaikan AC dengan
             mengutamakan kualitas pekerjaan.
@@ -191,15 +190,14 @@ export default function AboutSection() {
                   )}
 
                   <span className="mt-1 text-[9px] font-semibold leading-tight text-white/90 md:text-xs">
-                    {item.value !== null
-                      ? item.title
-                      : item.title}
+                    {item.title}
                   </span>
                 </motion.div>
               );
             })}
           </motion.div>
         </motion.div>
+
       </div>
     </section>
   );
