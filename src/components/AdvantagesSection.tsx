@@ -60,7 +60,7 @@ export default function AdvantagesSection() {
       <div className="container-editorial">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
-          {/* Bagian kiri */}
+          {/* BAGIAN KIRI */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -75,7 +75,7 @@ export default function AdvantagesSection() {
             </div>
 
             <h2 className="max-w-xl text-3xl font-bold leading-tight text-[#173653] md:text-4xl">
-              Mengapa Harus Memilih PERATAMA JAYA TEKNIK?
+              Mengapa Harus Memilih FAJAR JAYA SERVICE?
             </h2>
 
             <div className="mt-5 h-1 w-20 rounded-full bg-[#438FCB]" />
@@ -88,7 +88,7 @@ export default function AdvantagesSection() {
               pengerjaan yang tepat, serta pelayanan yang dapat diandalkan.
             </p>
 
-            {/* Statistik */}
+            {/* STATISTIK */}
             <div className="mt-8 grid grid-cols-3 gap-3">
               {statistics.map((item, index) => {
                 const Icon = item.icon;
@@ -106,7 +106,7 @@ export default function AdvantagesSection() {
                     <Icon
                       size={25}
                       strokeWidth={3}
-                      className="mb-2 text-[#79B82A]"
+                      className="mb-2 text-[#438FCB]"
                     />
 
                     <p className="text-xl font-extrabold leading-tight text-[#173653] sm:text-2xl">
@@ -122,7 +122,7 @@ export default function AdvantagesSection() {
             </div>
           </motion.div>
 
-          {/* Bagian kanan: foto saja */}
+          {/* BAGIAN KANAN: FOTO */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -137,7 +137,7 @@ export default function AdvantagesSection() {
             <div className="relative overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl">
               <img
                 src="/images/foto-keunggulan.jpg"
-                alt="Layanan teknisi PERATAMA JAYA TEKNIK"
+                alt="Layanan teknisi Fajar Jaya Service"
                 className="h-[320px] w-full object-cover sm:h-[400px]"
                 loading="lazy"
               />
