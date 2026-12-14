@@ -1,14 +1,10 @@
 
 import {
   Phone,
-  ArrowUpRight,
   MapPin,
   Clock,
+  ArrowUpRight,
 } from 'lucide-react';
-
-const businessName = 'FAJAR JAYA SERVICE';
-const phoneNumber = '085882332264';
-const whatsappNumber = '6285882332264';
 
 const services = [
   'Cuci AC',
@@ -25,35 +21,37 @@ const services = [
   'Perawatan AC',
 ];
 
+const phoneNumber = '085882332264';
+const whatsappNumber = '6285882332264';
+
+const whatsappMessage = encodeURIComponent(
+  'Halo Fajar Jaya Service, saya ingin berkonsultasi mengenai layanan AC.'
+);
+
 export default function Footer() {
-  const whatsappMessage = encodeURIComponent(
-    'Halo Fajar Jaya Service, saya ingin konsultasi layanan AC.'
-  );
-
   return (
-    <footer className="bg-[#173F5F] text-white">
+    <footer className="bg-[#173F5C] text-white">
 
-      {/* Footer utama */}
-      <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-16">
+      <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
 
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-12 lg:grid-cols-12">
 
-          {/* Identitas perusahaan */}
-          <div>
-            <a
-              href="#beranda"
-              className="mb-6 inline-flex items-center gap-3"
-            >
+          {/* INFORMASI PERUSAHAAN */}
+          <div className="lg:col-span-4">
+
+            <div className="mb-6 flex items-center gap-3">
+
               <img
-                src="/logo.png"
+                src="/logo-putra-jaya.png"
                 alt="Fajar Jaya Service"
-                className="h-14 w-auto max-w-[190px] object-contain"
+                className="h-12 w-auto max-w-[150px] object-contain"
               />
 
-              <span className="text-sm font-extrabold tracking-wide">
+              <span className="text-sm font-bold tracking-wide">
                 FAJAR JAYA SERVICE
               </span>
-            </a>
+
+            </div>
 
             <p className="max-w-sm text-sm leading-7 text-blue-100/80">
               Fajar Jaya Service melayani jasa cuci, service,
@@ -66,65 +64,55 @@ export default function Footer() {
 
               <a
                 href={`tel:${phoneNumber}`}
-                className="flex items-center gap-3 text-sm text-blue-100 transition hover:text-white"
+                className="flex items-center gap-3 text-sm text-blue-100 transition-colors hover:text-white"
               >
-                <Phone size={17} className="text-[#65B8EC]" />
+                <Phone size={17} className="text-[#72BCEB]" />
                 {phoneNumber}
               </a>
 
               <div className="flex items-center gap-3 text-sm text-blue-100">
-                <MapPin size={17} className="text-[#65B8EC]" />
+                <MapPin size={17} className="text-[#72BCEB]" />
                 Melayani wilayah Jabodetabek
               </div>
 
               <div className="flex items-center gap-3 text-sm text-blue-100">
-                <Clock size={17} className="text-[#65B8EC]" />
+                <Clock size={17} className="text-[#72BCEB]" />
                 Siap melayani kebutuhan AC Anda
               </div>
 
             </div>
           </div>
 
-          {/* Layanan kami */}
-          <div className="lg:col-span-2">
+          {/* DAFTAR LAYANAN */}
+          <div className="lg:col-span-8">
 
-            <h3 className="mb-6 text-sm font-extrabold uppercase tracking-[0.2em] text-white">
-              Layanan Kami
+            <h3 className="mb-6 text-sm font-extrabold tracking-[0.18em]">
+              LAYANAN KAMI
             </h3>
 
-            <div className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
 
               {services.map((service) => (
                 <a
                   key={service}
-                  href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                    `Halo Fajar Jaya Service, saya ingin memesan ${service}.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-2 text-sm text-blue-100/80 transition hover:text-white"
+                  href="#harga"
+                  className="group flex items-center gap-2 text-sm text-blue-100/85 transition-colors hover:text-white"
                 >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#65B8EC] transition group-hover:scale-150" />
-
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#72BCEB]" />
                   <span>{service}</span>
-
-                  <ArrowUpRight
-                    size={13}
-                    className="shrink-0 opacity-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                  />
                 </a>
               ))}
 
             </div>
 
             {/* CTA */}
-            <div className="mt-9 rounded-xl border border-white/10 bg-white/5 p-5">
+            <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5">
 
-              <h4 className="text-base font-bold text-white">
+              <h4 className="text-sm font-bold text-white">
                 Butuh Bantuan Service AC?
               </h4>
 
-              <p className="mt-2 text-sm leading-6 text-blue-100/70">
+              <p className="mt-2 text-xs leading-6 text-blue-100/75">
                 Konsultasikan masalah AC Anda bersama tim
                 Fajar Jaya Service.
               </p>
@@ -133,10 +121,10 @@ export default function Footer() {
                 href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#429DD5] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#328BC2]"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#438FCB] px-5 py-3 text-xs font-bold text-white transition-all hover:bg-[#327FB9] hover:shadow-lg"
               >
                 Hubungi Kami
-                <ArrowUpRight size={16} />
+                <ArrowUpRight size={15} />
               </a>
 
             </div>
@@ -145,17 +133,17 @@ export default function Footer() {
 
         </div>
 
-        {/* Copyright */}
-        <div className="mt-12 border-t border-white/15 pt-7">
+        {/* COPYRIGHT */}
+        <div className="mt-12 border-t border-white/15 pt-6">
 
-          <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+          <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
 
             <p className="text-xs text-blue-100/70">
-              © {new Date().getFullYear()} {businessName}.
+              © {new Date().getFullYear()} FAJAR JAYA SERVICE.
               All Rights Reserved.
             </p>
 
-            <p className="text-xs font-semibold text-white">
+            <p className="text-xs font-semibold text-blue-100">
               By ExE Web
             </p>
 
@@ -164,6 +152,7 @@ export default function Footer() {
         </div>
 
       </div>
+
     </footer>
   );
 }
