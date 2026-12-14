@@ -92,13 +92,13 @@ export default function ServicesSection() {
                 />
               </div>
 
-              {/* KOTAK DESKRIPSI */}
-              <div className="relative z-10 mx-5 -mt-8 bg-white px-5 pb-6 pt-5 shadow-[0_8px_24px_rgba(20,48,75,0.10)] md:mx-5 md:px-6 md:pb-7">
-                <h3 className="text-center text-[17px] font-bold text-[#263B50]">
+              {/* KOTAK DESKRIPSI ORANGE */}
+              <div className="relative z-10 mx-5 -mt-8 bg-[#FF9800] px-5 pb-6 pt-5 shadow-[0_8px_24px_rgba(20,48,75,0.10)] md:mx-5 md:px-6 md:pb-7">
+                <h3 className="text-center text-[17px] font-bold text-black">
                   {service.title}
                 </h3>
 
-                <p className="mt-5 text-[13px] leading-[1.75] text-[#5B6066] md:text-sm">
+                <p className="mt-5 text-[13px] leading-[1.75] text-black md:text-sm">
                   {service.description}
                 </p>
 
@@ -106,7 +106,7 @@ export default function ServicesSection() {
                   href={`https://wa.me/${whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-block text-[11px] font-bold text-black transition-colors hover:text-[#168B55]"
+                  className="mt-5 inline-block text-[11px] font-bold text-black transition-colors hover:text-white"
                 >
                   → WHATSAPP
                 </a>
