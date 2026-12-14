@@ -160,22 +160,16 @@ export default function HeroSection() {
         >
           <motion.h1
             variants={fadeUp}
-            className="heading-display text-balance text-[clamp(2rem,5.5vw,4.2rem)] font-bold leading-tight uppercase"
+            className="heading-display text-balance text-[clamp(2rem,5.5vw,4.2rem)] font-extrabold leading-tight uppercase text-black"
           >
-            <span className="text-[#173653]">
-              LAYANAN PERBAIKAN AC
-            </span>
-            {' '}
-            <span className="text-[#FF6A00]">
-              DENGAN TEKNISI AHLI DAN PROFESIONAL
-            </span>
+            LAYANAN PERBAIKAN AC DENGAN TEKNISI AHLI DAN PROFESIONAL
           </motion.h1>
 
           <motion.p
             variants={fadeUp}
             className="mt-4 max-w-xl text-[15px] leading-[1.8] text-[#60778D] md:text-base"
           >
-            <strong className="text-[#173653]">Fajar Jaya Service</strong> melayani jasa perbaikan AC
+            <strong className="font-extrabold text-black">FAJAR JAYA SERVICE</strong> melayani jasa perbaikan AC
             panggilan untuk rumah, apartemen, perkantoran,
             toko, dan tempat usaha. Kami menangani berbagai
             masalah AC, mulai dari AC tidak dingin, kebocoran,
@@ -188,7 +182,7 @@ export default function HeroSection() {
             className="mt-3 max-w-xl text-[15px] leading-[1.8] text-[#60778D] md:text-base"
           >
             Didukung oleh teknisi ahli dan berpengalaman,
-            Fajar Jaya Service mengutamakan kualitas pengerjaan,
+            <strong className="font-extrabold text-black"> FAJAR JAYA SERVICE</strong> mengutamakan kualitas pengerjaan,
             ketelitian, dan pelayanan profesional untuk
             memberikan solusi perbaikan AC terbaik agar AC
             kembali berfungsi optimal dan nyaman digunakan.
