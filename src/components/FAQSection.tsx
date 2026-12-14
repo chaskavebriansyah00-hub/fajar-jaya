@@ -1,149 +1,228 @@
 
 import { useState } from 'react';
-import { Plus, X } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Plus,
+  Minus,
+  MessageCircle,
+  HelpCircle,
+  ArrowRight,
+} from 'lucide-react';
+import { fadeUp } from '@/utils/animations';
 
 const faqs = [
   {
-    question: 'Apakah PERATAMA JAYA TEKNIK melayani service AC ke rumah?',
+    question: 'Apakah Fajar Jaya Service melayani panggilan ke rumah?',
     answer:
-      'Ya, kami melayani panggilan service AC ke rumah, apartemen, kantor, toko, dan bangunan komersial. Silakan hubungi kami untuk mengatur jadwal kunjungan teknisi.',
+      'Ya. Fajar Jaya Service melayani panggilan service AC ke rumah, apartemen, kantor, toko, hingga bangunan komersial. Anda dapat menghubungi kami untuk mengatur jadwal kunjungan teknisi.',
   },
   {
-    question: 'Apa saja jenis layanan AC yang tersedia?',
+    question: 'Apa saja jenis kerusakan AC yang bisa diperbaiki?',
     answer:
-      'Kami melayani cuci AC, service dan perbaikan AC, pengecekan kondisi AC, perawatan AC, pengisian dan penambahan freon, serta jasa bongkar dan pasang AC.',
+      'Kami menangani berbagai masalah AC, seperti AC tidak dingin, AC bocor, AC mati total, AC berisik, gangguan kelistrikan, masalah kompresor, serta berbagai kendala pada sistem pendingin.',
   },
   {
-    question: 'AC saya tidak dingin, apakah bisa diperbaiki?',
+    question: 'Apakah melayani bongkar pasang dan pemasangan AC baru?',
     answer:
-      'Tentu. Teknisi kami dapat melakukan pengecekan untuk mengetahui penyebab AC tidak dingin, seperti masalah freon, kebocoran, kompresor, komponen elektronik, atau gangguan lainnya.',
+      'Ya. Kami menyediakan jasa pemasangan AC baru, pembongkaran unit AC, serta bongkar pasang AC untuk kebutuhan pindahan rumah, kantor, maupun renovasi.',
   },
   {
-    question: 'Apakah melayani semua merek dan jenis AC?',
+    question: 'Apakah Fajar Jaya Service menerima semua merek AC?',
     answer:
-      'Kami melayani berbagai merek AC seperti Daikin, Panasonic, LG, Samsung, Sharp, Mitsubishi Electric, Gree, dan merek lainnya. Jenis AC yang ditangani meliputi AC Split, Inverter, Cassette, dan Standing.',
+      'Kami melayani berbagai merek AC yang umum digunakan, baik AC standar maupun inverter. Silakan informasikan merek dan tipe AC Anda agar kami dapat membantu memastikan kebutuhan pengerjaannya.',
   },
   {
-    question: 'Berapa biaya service dan perbaikan AC?',
+    question: 'Berapa biaya untuk service dan perbaikan AC?',
     answer:
-      'Biaya pengerjaan menyesuaikan jenis layanan, kapasitas AC, dan kondisi kerusakan. Anda dapat melihat daftar harga pada bagian Harga Layanan atau menghubungi kami untuk konsultasi.',
+      'Biaya pengerjaan menyesuaikan jenis kerusakan, kapasitas AC, serta komponen atau material yang dibutuhkan. Anda dapat melihat daftar harga layanan di website atau berkonsultasi terlebih dahulu melalui WhatsApp.',
   },
   {
-    question: 'Apakah tersedia garansi untuk pekerjaan service AC?',
+    question: 'Apakah setiap pekerjaan mendapatkan garansi?',
     answer:
-      'Garansi tersedia sesuai jenis pekerjaan dan ketentuan yang berlaku. Detail garansi akan diinformasikan oleh teknisi sebelum pekerjaan dilakukan.',
+      'Kami memberikan garansi untuk pekerjaan tertentu sesuai jenis layanan dan ketentuan yang berlaku. Informasi mengenai durasi dan cakupan garansi akan dijelaskan sebelum pekerjaan dilakukan.',
   },
   {
-    question: 'Apakah melayani wilayah Jabodetabek?',
+    question: 'Apakah melayani seluruh wilayah Jabodetabek?',
     answer:
-      'Ya, PERATAMA JAYA TEKNIK melayani wilayah Jakarta, Bogor, Depok, Tangerang, dan Bekasi. Silakan hubungi kami untuk memastikan jadwal layanan di lokasi Anda.',
+      'Ya. Area layanan kami mencakup Jakarta, Bogor, Depok, Tangerang, dan Bekasi. Silakan hubungi tim kami untuk memastikan ketersediaan teknisi di lokasi Anda.',
   },
   {
     question: 'Bisakah konsultasi sebelum teknisi datang?',
     answer:
-      'Tentu. Anda dapat menghubungi kami melalui WhatsApp dan menjelaskan keluhan AC Anda. Jika memungkinkan, sertakan foto atau video kondisi AC agar kami dapat memberikan informasi awal.',
+      'Tentu. Anda dapat berkonsultasi melalui WhatsApp dengan menjelaskan keluhan AC, merek, kapasitas, dan lokasi Anda. Jika memungkinkan, sertakan foto atau video kondisi unit agar kami dapat memberikan informasi awal.',
+  },
+  {
+    question: 'Bagaimana cara memesan layanan Fajar Jaya Service?',
+    answer:
+      'Pemesanan dapat dilakukan melalui tombol WhatsApp atau telepon yang tersedia di website. Sampaikan jenis layanan yang dibutuhkan, alamat, serta waktu kunjungan yang diinginkan.',
   },
 ];
 
 export default function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section
       id="faq"
-      className="scroll-mt-24 bg-[#EAF6FF] py-20 md:py-28"
+      className="relative overflow-hidden bg-[#EAF6FF] px-5 py-20 md:py-24"
     >
-      <div className="container-editorial">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          {/* Header FAQ */}
+      {/* Decorative Background */}
+      <div className="pointer-events-none absolute -right-32 top-10 h-72 w-72 rounded-full bg-[#D6ECFC] opacity-60 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -left-32 h-72 w-72 rounded-full bg-[#D6ECFC] opacity-60 blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+
+          {/* LEFT CONTENT */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-md"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="lg:sticky lg:top-28"
           >
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-7 bg-[#398FC5]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#398FC5]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-10 bg-[#438FCB]" />
+              <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#438FCB]">
                 FAQ
               </span>
             </div>
 
-            <h2 className="text-3xl font-bold leading-tight text-[#173653] md:text-4xl">
-              Pertanyaan yang
-              <br />
-              Sering Diajukan.
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#438FCB] shadow-sm">
+              <HelpCircle size={30} strokeWidth={1.8} />
+            </div>
+
+            <h2 className="max-w-lg text-3xl font-extrabold leading-tight text-[#173653] md:text-4xl lg:text-5xl">
+              Pertanyaan yang Sering Diajukan.
             </h2>
 
-            <p className="mt-5 text-sm leading-6 text-[#71869A]">
-              Temukan jawaban atas pertanyaan seputar layanan service,
-              perawatan, perbaikan, serta bongkar pasang AC kami.
-              Untuk informasi lebih lanjut, silakan hubungi kami melalui
-              WhatsApp.
+            <div className="mt-5 h-1 w-20 rounded-full bg-[#438FCB]" />
+
+            <p className="mt-6 max-w-md text-sm leading-7 text-[#60778D] md:text-base">
+              Temukan informasi lengkap mengenai layanan Fajar Jaya
+              Service, mulai dari perbaikan, perawatan, pemasangan,
+              hingga biaya dan garansi pekerjaan.
             </p>
+
+            {/* CONTACT CARD */}
+            <div className="mt-8 rounded-2xl border border-[#D7E9F7] bg-white p-5 shadow-sm">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF6FF] text-[#438FCB]">
+                  <MessageCircle size={22} />
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-bold text-[#173653]">
+                    Masih Ada Pertanyaan?
+                  </h3>
+                  <p className="mt-1 text-xs text-[#8293A3]">
+                    Tim kami siap membantu Anda.
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="https://wa.me/6285882332264"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#438FCB] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-[#287DB9] hover:shadow-lg"
+              >
+                Hubungi Kami
+                <ArrowRight size={17} />
+              </a>
+            </div>
           </motion.div>
 
-          {/* Daftar FAQ */}
+          {/* RIGHT FAQ ACCORDION */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="w-full"
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7 }}
+            className="space-y-3"
           >
-            <div className="divide-y divide-[#D6E5EF] border-y border-[#D6E5EF]">
-              {faqs.map((faq, index) => {
-                const isOpen = openIndex === index;
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
 
-                return (
-                  <div key={faq.question} className="py-1">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setOpenIndex(isOpen ? -1 : index)
-                      }
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-5 py-4 text-left"
-                    >
+              return (
+                <div
+                  key={index}
+                  className={`overflow-hidden rounded-xl border bg-white transition-all duration-300 ${
+                    isOpen
+                      ? 'border-[#438FCB] shadow-[0_8px_25px_rgba(67,143,203,0.10)]'
+                      : 'border-[#DCE8F1] hover:border-[#A9CDE8]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenIndex(isOpen ? null : index)
+                    }
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left md:px-6"
+                  >
+                    <div className="flex items-center gap-4">
                       <span
-                        className={`text-sm font-medium leading-6 transition-colors duration-200 ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
                           isOpen
-                            ? 'text-[#398FC5]'
-                            : 'text-[#173653] hover:text-[#398FC5]'
+                            ? 'bg-[#438FCB] text-white'
+                            : 'bg-[#EAF6FF] text-[#438FCB]'
+                        }`}
+                      >
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+
+                      <span
+                        className={`text-sm font-semibold leading-6 md:text-base ${
+                          isOpen
+                            ? 'text-[#287DB9]'
+                            : 'text-[#173653]'
                         }`}
                       >
                         {faq.question}
                       </span>
+                    </div>
 
-                      <span className="shrink-0 text-[#8295A5]">
-                        {isOpen ? (
-                          <X size={16} strokeWidth={1.5} />
-                        ) : (
-                          <Plus size={16} strokeWidth={1.5} />
-                        )}
-                      </span>
-                    </button>
-
-                    <div
-                      className={`grid transition-all duration-300 ease-in-out ${
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                         isOpen
-                          ? 'grid-rows-[1fr] opacity-100'
-                          : 'grid-rows-[0fr] opacity-0'
+                          ? 'rotate-180 bg-[#438FCB] text-white'
+                          : 'bg-[#EAF6FF] text-[#438FCB]'
                       }`}
                     >
-                      <div className="overflow-hidden">
-                        <p className="max-w-2xl pb-5 pr-8 text-[13px] leading-6 text-[#71869A]">
-                          {faq.answer}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+                      {isOpen ? (
+                        <Minus size={17} />
+                      ) : (
+                        <Plus size={17} />
+                      )}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          duration: 0.3,
+                          ease: 'easeInOut',
+                        }}
+                        className="overflow-hidden"
+                      >
+                        <div className="ml-[4.25rem] border-t border-[#EDF2F7] px-5 py-5 pl-0 md:mr-6">
+                          <p className="text-sm leading-7 text-[#71869A]">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </motion.div>
+
         </div>
       </div>
     </section>
