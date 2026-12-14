@@ -1,89 +1,103 @@
+```tsx
+import { Phone, ArrowRight } from 'lucide-react';
+import { site } from '@/data/site';
 
-import { motion } from 'framer-motion';
-import { businessConfig } from '@/config/business';
-import {
-  fadeUp,
-  staggerContainer,
-  viewportOnce,
-} from '@/utils/animations';
-
-const footerServices = [
-  'Service AC',
+const services = [
   'Cuci AC',
+  'Service AC',
   'Pasang AC',
   'Bongkar AC',
+  'Relokasi Outdoor AC',
+  'Relokasi Indoor AC',
+  'Perbaikan AC Tidak Dingin',
+  'Perbaikan AC Mati',
+  'Perbaikan AC Bocor',
+  'Isi Freon AC',
+  'Tambah Freon AC',
+  'Perawatan AC',
 ];
 
-export default function Footer() {
-  const year = new Date().getFullYear();
-
+export function Footer() {
   return (
-    <footer className="bg-[#173653] text-white">
-      <div className="container-editorial py-12 md:py-16">
-        <motion.div
-          variants={staggerContainer(0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16"
-        >
-          {/* Brand */}
-          <motion.div variants={fadeUp}>
-            <div className="flex items-center gap-4">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-white p-2">
-                <img
-                  src="/favicon.svg"
-                  alt="Logo PERATAMA JAYA TEKNIK"
-                  className="h-full w-full object-contain"
-                />
-              </span>
+    <footer className="bg-[#173D70] text-white">
+      <div className="container-editorial mx-auto px-5 py-14 md:py-16">
 
-              <span className="font-serif text-lg font-semibold tracking-editorial text-white">
-                {businessConfig.name}
-              </span>
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+
+          {/* INFORMASI PERUSAHAAN */}
+          <div>
+            <div className="mb-6 flex items-center gap-3">
+              <img
+                src="/logo.png"
+                alt="Fajar Jaya Service"
+                className="h-12 w-auto object-contain"
+              />
+
+              <h3 className="text-lg font-extrabold tracking-wide">
+                FAJAR JAYA SERVICE
+              </h3>
             </div>
 
-            <p className="mt-5 max-w-md font-body text-sm leading-relaxed text-white/65">
-              PERATAMA JAYA TEKNIK melayani jasa service, cuci,
-              perawatan, pemasangan, dan bongkar AC dengan tenaga
-              profesional serta pelayanan yang mengutamakan kepuasan
-              pelanggan.
+            <p className="max-w-md text-sm leading-7 text-blue-100">
+              FAJAR JAYA SERVICE melayani jasa service, cuci, perawatan,
+              pemasangan, dan perbaikan AC dengan tenaga profesional.
+              Kami mengutamakan kualitas pekerjaan, pelayanan terbaik,
+              serta kepuasan pelanggan.
             </p>
-          </motion.div>
 
-          {/* Services */}
-          <motion.div variants={fadeUp}>
-            <h3 className="mb-6 font-body text-sm font-bold uppercase tracking-[0.2em] text-white">
+            <div className="mt-7 border-t border-white/15 pt-5">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#8CCFFF]">
+                Hubungi Kami
+              </p>
+
+              <a
+                href={`tel:${site.phone}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#8CCFFF]"
+              >
+                <Phone size={16} />
+                {site.phone}
+              </a>
+            </div>
+          </div>
+
+          {/* DAFTAR LAYANAN */}
+          <div>
+            <h3 className="mb-6 text-sm font-extrabold uppercase tracking-[0.2em] text-white">
               Layanan Kami
             </h3>
 
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {footerServices.map((service) => (
-                <li key={service}>
-                  <a
-                    href="#layanan"
-                    className="inline-flex items-center gap-3 font-body text-sm text-white/65 transition-colors duration-300 hover:text-white"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#D9AE36]" />
-                    {service}
-                  </a>
-                </li>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+              {services.map((service) => (
+                <a
+                  key={service}
+                  href="#layanan"
+                  className="group flex items-center gap-2 text-sm text-blue-100 transition-colors hover:text-[#8CCFFF]"
+                >
+                  <ArrowRight
+                    size={14}
+                    className="shrink-0 text-[#64B8F2] transition-transform group-hover:translate-x-1"
+                  />
+                  {service}
+                </a>
               ))}
-            </ul>
-          </motion.div>
-        </motion.div>
+            </div>
+          </div>
 
-        {/* Copyright */}
-        <div className="mt-12 flex flex-col items-center justify-center gap-3 border-t border-white/15 pt-7 text-center">
-          <p className="font-body text-xs text-white/55">
-            © {year} {businessConfig.name}. All Rights Reserved.
+        </div>
+
+        {/* COPYRIGHT */}
+        <div className="mt-12 border-t border-white/15 pt-6 text-center">
+          <p className="text-xs text-blue-100">
+            © {new Date().getFullYear()} FAJAR JAYA SERVICE. All Rights Reserved.
           </p>
 
-          <p className="font-body text-xs font-semibold tracking-wide text-white/75">
+          <p className="mt-3 text-xs font-semibold text-white">
             By ExE Web
           </p>
         </div>
+
       </div>
     </footer>
   );
 }
+```
