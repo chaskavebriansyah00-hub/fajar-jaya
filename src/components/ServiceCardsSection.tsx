@@ -1,5 +1,6 @@
 
 import { motion } from 'framer-motion';
+import { Settings } from 'lucide-react';
 import { fadeUp } from '@/utils/animations';
 
 type Service = {
@@ -534,7 +535,7 @@ export default function ServiceCardsSection() {
   const whatsappNumber = '6282315881083';
 
   const createWhatsAppLink = (serviceName: string) => {
-    const message = `Halo PERATAMA JAYA TEKNIK, saya ingin memesan layanan ${serviceName}. Mohon informasi lebih lanjut.`;
+    const message = `Halo FAJAR JAYA SERVICE, saya ingin memesan layanan ${serviceName}. Mohon informasi lebih lanjut.`;
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   };
 
@@ -556,7 +557,7 @@ export default function ServiceCardsSection() {
           </p>
 
           <h2 className="text-3xl font-bold leading-tight text-[#173653] md:text-4xl">
-            Deskripsi Layanan AC
+            DAFTAR HARGA LAYANAN AC
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#60778D] sm:text-base">
@@ -565,67 +566,98 @@ export default function ServiceCardsSection() {
           </p>
         </motion.div>
 
-        {/* Grid Cards */}
-        <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {services.map((service) => (
-            <motion.article
-              key={service.name}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
-              className="group relative flex h-full min-w-0 flex-col border border-[#E5EAF0] bg-white px-5 pb-6 pt-8 shadow-[0_5px_20px_rgba(23,54,83,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D9B64C] hover:shadow-[0_12px_28px_rgba(23,54,83,0.12)] sm:px-6"
-            >
-              <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E7BD4D] px-5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-                JASA AC
-              </span>
+        {/* KARTU HARGA: AKSEN BIRU, KARTU TENGAH JINGGA */}
+        <div className="grid w-full grid-cols-1 items-stretch gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3 xl:gap-x-6">
+          {services.map((service, index) => {
+            const isOrange = index % 3 === 1;
+            const accent = isOrange ? '#FF6A00' : '#173D70';
+            const border = isOrange
+              ? 'border-[#FF6A00]'
+              : 'border-[#173D70]';
 
-              <div className="text-center">
-                <h3 className="min-h-[48px] text-lg font-semibold leading-snug text-[#173653]">
-                  {service.name}
-                </h3>
-
-                <p className="mt-2 text-2xl font-bold text-[#D9AE36]">
-                  {service.price}
-                </p>
-
-                {service.unit && (
-                  <p className="mt-1 text-xs text-[#8795A3]">
-                    {service.unit}
-                  </p>
-                )}
-              </div>
-
-              <p className="mt-5 min-h-[76px] text-center text-sm leading-6 text-[#60778D]">
-                {service.description}
-              </p>
-
-              <div className="my-5 h-px bg-[#EDF1F5]" />
-
-              <ul className="mb-7 flex-1 space-y-3">
-                {service.details.map((detail) => (
-                  <li
-                    key={detail}
-                    className="flex items-start gap-2 text-sm leading-5 text-[#52677A]"
-                  >
-                    <span className="mt-0.5 shrink-0 font-bold text-[#D9AE36]">
-                      ✓
-                    </span>
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={createWhatsAppLink(service.name)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mx-auto inline-flex min-w-[150px] items-center justify-center rounded-full bg-[#173653] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#D9AE36]"
+            return (
+              <motion.article
+                key={service.name}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.05 }}
+                className={`relative mt-2 flex h-full min-w-0 flex-col border-2 ${border} bg-white shadow-[0_8px_22px_rgba(23,54,83,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(23,54,83,0.14)]`}
               >
-                Pesan Sekarang
-              </a>
-            </motion.article>
-          ))}
+                {/* IKON DI TENGAH ATAS KARTU */}
+                <div
+                  className="absolute left-1/2 top-0 z-10 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white shadow-sm"
+                  style={{ backgroundColor: accent }}
+                >
+                  <Settings
+                    size={19}
+                    strokeWidth={2.5}
+                    className="text-white"
+                  />
+                </div>
+
+                {/* JUDUL DAN DESKRIPSI */}
+                <div className="px-5 pb-4 pt-7 text-center sm:px-6">
+                  <h3 className="min-h-[30px] text-base font-bold leading-snug text-[#172B40]">
+                    {service.name}
+                  </h3>
+
+                  <p className="mt-2 min-h-[54px] text-xs leading-[1.65] text-[#697786]">
+                    {service.description}
+                  </p>
+                </div>
+
+                <div className="h-px bg-[#E5EAF0]" />
+
+                {/* HARGA DAN TOMBOL PESAN */}
+                <div className="px-4 py-4 text-center">
+                  {service.unit && (
+                    <p className="text-[10px] font-semibold text-[#8795A3]">
+                      {service.unit}
+                    </p>
+                  )}
+
+                  <p
+                    className="mt-1 text-2xl font-extrabold tracking-tight"
+                    style={{ color: accent }}
+                  >
+                    {service.price}
+                  </p>
+
+                  <a
+                    href={createWhatsAppLink(service.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex min-w-[145px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-xs font-bold text-white transition-opacity hover:opacity-85"
+                    style={{ backgroundColor: accent }}
+                  >
+                    <span aria-hidden="true">◉</span>
+                    Pesan Sekarang
+                  </a>
+                </div>
+
+                <div className="h-px bg-[#E5EAF0]" />
+
+                {/* RINCIAN PEKERJAAN */}
+                <ul className="flex-1 space-y-0 px-4 py-2 sm:px-5">
+                  {service.details.map((detail) => (
+                    <li
+                      key={detail}
+                      className="flex items-start gap-2 border-b border-[#E8EDF2] py-2.5 text-xs leading-[1.5] text-[#5D6B78] last:border-b-0"
+                    >
+                      <span
+                        className="mt-px shrink-0 font-extrabold"
+                        style={{ color: accent }}
+                      >
+                        ✓
+                      </span>
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>
