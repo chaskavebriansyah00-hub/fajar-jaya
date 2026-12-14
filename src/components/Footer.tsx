@@ -1,4 +1,4 @@
-```tsx
+
 import { Phone, ArrowRight } from 'lucide-react';
 import { site } from '@/data/site';
 
@@ -9,9 +9,9 @@ const services = [
   'Bongkar AC',
   'Relokasi Outdoor AC',
   'Relokasi Indoor AC',
-  'Perbaikan AC Tidak Dingin',
-  'Perbaikan AC Mati',
-  'Perbaikan AC Bocor',
+  'AC Tidak Dingin',
+  'AC Mati',
+  'AC Bocor',
   'Isi Freon AC',
   'Tambah Freon AC',
   'Perawatan AC',
@@ -100,4 +100,3 @@ export function Footer() {
     </footer>
   );
 }
-```
