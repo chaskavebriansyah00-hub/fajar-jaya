@@ -21,8 +21,8 @@ const services = [
   'Perawatan AC',
 ];
 
-const phoneNumber = '085882332264';
-const whatsappNumber = '6285882332264';
+const phoneNumber = '081586191177';
+const whatsappNumber = '6281586191177';
 
 const whatsappMessage = encodeURIComponent(
   'Halo Fajar Jaya Service, saya ingin berkonsultasi mengenai layanan AC.'

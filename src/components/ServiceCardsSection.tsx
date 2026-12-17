@@ -293,7 +293,7 @@ const services: Service[] = [
 ];
 
 export default function ServiceCardsSection() {
-  const whatsappNumber = '6282315881083';
+  const whatsappNumber = '6281586191177';
 
   const createWhatsAppLink = (serviceName: string) => {
     const message = `Halo FAJAR JAYA SERVICE, saya ingin memesan layanan ${serviceName}. Mohon informasi lebih lanjut.`;

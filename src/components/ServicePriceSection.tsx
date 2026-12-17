@@ -46,7 +46,7 @@ const services = [
 ];
 
 export default function ServicePriceSection() {
-  const whatsappNumber = '6282315881083';
+  const whatsappNumber = '6281586191177';
 
   const createWhatsAppLink = (serviceName: string) => {
     const message = `Halo PERATAMA JAYA TEKNIK, saya ingin bertanya tentang harga layanan ${serviceName}.`;

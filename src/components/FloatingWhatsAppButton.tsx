@@ -7,7 +7,7 @@ import { openWhatsApp } from '@/utils/whatsapp';
 const defaultConsultMessage =
   'Halo PERATAMA JAYA TEKNIK, saya ingin berkonsultasi mengenai layanan service.';
 
-const phoneNumber = '082315881083';
+const phoneNumber = '081586191177';
 
 const flashTransition = {
   duration: 0.55,

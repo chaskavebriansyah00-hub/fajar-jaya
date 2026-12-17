@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion';
 import { fadeUp, staggerContainer } from '@/utils/animations';
 
-const whatsappNumber = '6282315881083';
+const whatsappNumber = '6281586191177';
 
 const services = [
   {

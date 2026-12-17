@@ -218,7 +218,7 @@ export default function ServiceAreaSection() {
               </div>
 
               <a
-                href="https://wa.me/6285882332264"
+                href="https://wa.me/6281586191177"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#438FCB] px-5 py-3 text-xs font-bold text-white shadow-md shadow-[#438FCB]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#287CB9] hover:shadow-lg"
