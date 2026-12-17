@@ -5,7 +5,7 @@ import { businessConfig } from '@/config/business';
 import { openWhatsApp } from '@/utils/whatsapp';
 
 const defaultConsultMessage =
-  'Halo PERATAMA JAYA TEKNIK, saya ingin berkonsultasi mengenai layanan service.';
+  'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service.';
 
 const phoneNumber = '081586191177';
 
@@ -40,7 +40,7 @@ export default function FloatingWhatsAppButton() {
         transition={flashTransition}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        aria-label="Telepon PERATAMA JAYA TEKNIK"
+        aria-label="Telepon FAJAR JAYA SERVICE"
         className="flex flex-[0_0_45%] items-center justify-center gap-2 rounded-lg px-3 py-3.5 font-body text-sm font-bold shadow-lg shadow-black/20 border border-orange-400/30"
       >
         <Phone className="h-5 w-5 shrink-0" strokeWidth={2.5} />

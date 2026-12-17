@@ -44,7 +44,7 @@ export function buildContactFormWhatsAppMessage(fields: {
   message: string;
 }): string {
   return (
-    `Halo PERATAMA JAYA TEKNIK,\n\n` +
+    `Halo FAJAR JAYA SERVICE,\n\n` +
     `Saya ingin mengajukan konsultasi service.\n\n` +
     `Nama: ${fields.name}\n` +
     `Nomor Telepon: ${fields.phone}\n` +
@@ -67,7 +67,7 @@ export function buildServicePriceWhatsAppMessage(fields: {
     : fields.priceLabel;
 
   return (
-    `Halo PERATAMA JAYA TEKNIK,\n\n` +
+    `Halo FAJAR JAYA SERVICE,\n\n` +
     `Saya ingin bertanya mengenai layanan berikut:\n\n` +
     `Nama Layanan: ${fields.name}\n` +
     `Kategori: ${fields.category}\n` +

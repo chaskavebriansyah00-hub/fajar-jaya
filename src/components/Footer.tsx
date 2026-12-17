@@ -42,7 +42,7 @@ export default function Footer() {
             <div className="mb-6 flex items-center gap-3">
 
               <img
-                src="/logo-putra-jaya.png"
+                src="/logo-logo-web.png"
                 alt="Fajar Jaya Service"
                 className="h-12 w-auto max-w-[150px] object-contain"
               />

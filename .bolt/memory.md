@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- One-page marketing website for **Fajar Jaya Service** (previously referenced as PERATAMA JAYA TEKNIK — name updated by user; do not change the business name).
+- One-page marketing website for **Fajar Jaya Service** (previously referenced as FAJAR JAYA SERVICE — name updated by user; do not change the business name).
 - Home appliance repair services (refrigerator, washing machine, water pump, technician visits) for Indonesian-speaking customers; primary action is WhatsApp contact, secondary is phone call.
 - Official contact number: display `081586191177`, WhatsApp `https://wa.me/6281586191177`, phone `tel:081586191177`. Old number (`6282315881083`) is deprecated and must never reappear.
 
@@ -34,4 +34,4 @@
 - Exact config file path and animation utility module names inferred, not confirmed from filesystem.
 - Full bronze/dark color tokens not yet enumerated.
 - Section order assumed: Services → Harga Layanan → Advantages.
-- Business display name in config confirmed as "Fajar Jaya Service"; whether other brand references (e.g., old "PERATAMA JAYA TEKNIK") still exist in the codebase is unverified.
+- Business display name in config confirmed as "Fajar Jaya Service"; whether other brand references (e.g., old "FAJAR JAYA SERVICE") still exist in the codebase is unverified.

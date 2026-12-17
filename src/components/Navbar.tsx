@@ -7,7 +7,7 @@ import { useActiveSection } from '@/hooks/useActiveSection';
 import { openWhatsApp } from '@/utils/whatsapp';
 
 const defaultConsultMessage =
-  'Halo PERATAMA JAYA TEKNIK, saya ingin berkonsultasi mengenai layanan service.';
+  'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service.';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -74,8 +74,8 @@ export default function Navbar() {
             aria-label="Beranda"
           >
             <img
-              src="/logo-putra-jaya.png"
-              alt="PERATAMA JAYA TEKNIK"
+              src="/logo-logo-web.png"
+              alt="FAJAR JAYA SERVICE"
               className="h-10 md:h-12 w-auto max-w-[150px] object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </a>
@@ -171,8 +171,8 @@ export default function Navbar() {
                 className="flex items-center shrink-0"
               >
                 <img
-                  src="/logo-putra-jaya.png"
-                  alt="PERATAMA JAYA TEKNIK"
+                  src="/logo-logo-web.png"
+                  alt="FAJAR JAYA SERVICE"
                   className="h-10 w-auto max-w-[150px] object-contain"
                 />
               </a>

@@ -56,14 +56,14 @@ export default function ServicesSection() {
             variants={fadeUp}
             className="mt-5 text-[13px] leading-[1.7] text-[#526477] md:text-sm"
           >
-            Selamat! PERATAMA JAYA TEKNIK hadir dengan layanan
+            Selamat! FAJAR JAYA SERVICE hadir dengan layanan
             profesional dalam bidang perawatan dan perbaikan AC.
             Kami adalah penyedia jasa terpercaya untuk berbagai
             kebutuhan Anda, termasuk cuci AC, service AC, dan
             bongkar pasang AC. Dengan pengalaman dan teknisi
             terlatih, kami berkomitmen memberikan pelayanan
             profesional, teliti, dan mudah dimengerti. Percayakan
-            kebutuhan AC Anda kepada PERATAMA JAYA TEKNIK untuk
+            kebutuhan AC Anda kepada FAJAR JAYA SERVICE untuk
             mendapatkan hasil pengerjaan yang optimal. Hubungi
             kami sekarang dan rasakan kenyamanan pelayanan kami.
           </motion.p>

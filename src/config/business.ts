@@ -1,6 +1,6 @@
 
 export const businessConfig = {
-  name: 'PERATAMA JAYA TEKNIK',
+  name: 'FAJAR JAYA SERVICE',
   shortName: 'PJT',
   category: 'Home Appliance Repair and Maintenance Services',
   whatsappDisplay: '081586191177',
@@ -9,8 +9,8 @@ export const businessConfig = {
   phone: '081586191177',
   telUrl: 'tel:081586191177',
   whatsappLogo: '/Logo-WhatsApp.png',
-  email: 'info@peratamajayateknik.co.id',
-  canonicalUrl: 'https://peratamajayateknik.co.id/',
+  email: 'info@fajarjayaservice.co.id',
+  canonicalUrl: 'https://fajarjayaservice.co.id/',
   brandTagline: 'Solusi Terpercaya untuk Perawatan dan Perbaikan Peralatan Rumah Anda.',
 } as const;
 
@@ -59,7 +59,7 @@ export const services: ServiceItem[] = [
     ],
     image: '/service-kulkas.jpg',
     whatsappMessage:
-      'Halo PERATAMA JAYA TEKNIK, saya ingin berkonsultasi mengenai layanan service kulkas.',
+      'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service kulkas.',
   },
   {
     number: '02',
@@ -78,7 +78,7 @@ export const services: ServiceItem[] = [
     image:
       'https://images.pexels.com/photos/4386143/pexels-photo-4386143.jpeg?auto=compress&cs=tinysrgb&w=900',
     whatsappMessage:
-      'Halo PERATAMA JAYA TEKNIK, saya ingin berkonsultasi mengenai layanan service mesin cuci.',
+      'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service mesin cuci.',
   },
   {
     number: '03',
@@ -96,7 +96,7 @@ export const services: ServiceItem[] = [
     ],
     image: '/service-pompa.jpg',
     whatsappMessage:
-      'Halo PERATAMA JAYA TEKNIK, saya ingin berkonsultasi mengenai layanan service pompa air.',
+      'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service pompa air.',
   },
 ];
 
@@ -148,7 +148,7 @@ export const processSteps: ProcessStep[] = [
   {
     number: '01',
     title: 'Hubungi Kami',
-    description: 'Pelanggan menghubungi PERATAMA JAYA TEKNIK melalui WhatsApp.',
+    description: 'Pelanggan menghubungi FAJAR JAYA SERVICE melalui WhatsApp.',
   },
   {
     number: '02',
@@ -326,7 +326,7 @@ export type Faq = {
 
 export const faqs: Faq[] = [
   {
-    question: 'Apakah PERATAMA JAYA TEKNIK melayani panggilan ke rumah?',
+    question: 'Apakah FAJAR JAYA SERVICE melayani panggilan ke rumah?',
     answer: 'Silakan hubungi kami untuk mengonfirmasi ketersediaan layanan di lokasi Anda.',
   },
   {

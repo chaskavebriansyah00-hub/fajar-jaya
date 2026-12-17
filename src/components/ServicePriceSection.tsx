@@ -49,7 +49,7 @@ export default function ServicePriceSection() {
   const whatsappNumber = '6281586191177';
 
   const createWhatsAppLink = (serviceName: string) => {
-    const message = `Halo PERATAMA JAYA TEKNIK, saya ingin bertanya tentang harga layanan ${serviceName}.`;
+    const message = `Halo FAJAR JAYA SERVICE, saya ingin bertanya tentang harga layanan ${serviceName}.`;
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   };
 
@@ -67,7 +67,7 @@ export default function ServicePriceSection() {
           className="mb-8"
         >
           <h2 className="text-2xl font-bold leading-tight text-[#173653] md:text-3xl">
-            Daftar Harga Layanan PERATAMA JAYA TEKNIK
+            Daftar Harga Layanan FAJAR JAYA SERVICE
           </h2>
         </motion.div>
 
