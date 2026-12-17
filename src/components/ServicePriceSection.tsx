@@ -1,6 +1,7 @@
 
 import { motion } from 'framer-motion';
 import { fadeUp, viewportOnce } from '@/utils/animations';
+import { trackWhatsAppConversion } from '@/utils/whatsapp';
 
 const services = [
   { name: 'Cuci AC 0,5–1 PK', price: 'Rp 100.000' },
@@ -126,6 +127,7 @@ export default function ServicePriceSection() {
                       href={createWhatsAppLink(service.name)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackWhatsAppConversion()}
                       className="inline-flex items-center justify-center rounded bg-[#1685DF] px-2 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#086FC2] sm:px-3 sm:text-[13px]"
                     >
                       INFO

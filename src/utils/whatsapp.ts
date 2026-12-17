@@ -1,8 +1,9 @@
 
 import { businessConfig } from '@/config/business';
 
-const GOOGLE_ADS_SEND_TO =
-  'AW-18593427680/FxwQCPK04r4dEODhhKJF';
+const GOOGLE_ADS_SEND_TO = 'AW-18640937121/Mh-VCL7R2s4dEKHB2LhF';
+const GOOGLE_ADS_CONVERSION_VALUE = 1.0;
+const GOOGLE_ADS_CONVERSION_CURRENCY = 'IDR';
 
 type GoogleTagWindow = Window & {
   gtag?: (
@@ -10,6 +11,9 @@ type GoogleTagWindow = Window & {
     eventName: 'conversion',
     parameters: {
       send_to: string;
+      value: number;
+      currency: string;
+      event_callback?: () => void;
     }
   ) => void;
 };
@@ -19,6 +23,30 @@ export function buildWhatsAppUrl(message: string): string {
   return `${businessConfig.whatsappUrl}?text=${encoded}`;
 }
 
+export function trackWhatsAppConversion(): void {
+  const googleWindow = window as GoogleTagWindow;
+
+  if (typeof googleWindow.gtag !== 'function') {
+    return;
+  }
+
+  let callbackCalled = false;
+
+  const callback = () => {
+    if (callbackCalled) return;
+    callbackCalled = true;
+  };
+
+  googleWindow.gtag('event', 'conversion', {
+    send_to: GOOGLE_ADS_SEND_TO,
+    value: GOOGLE_ADS_CONVERSION_VALUE,
+    currency: GOOGLE_ADS_CONVERSION_CURRENCY,
+    event_callback: callback,
+  });
+
+  setTimeout(callback, 1500);
+}
+
 export function openWhatsApp(message: string): void {
   const url = buildWhatsAppUrl(message);
 
@@ -26,13 +54,7 @@ export function openWhatsApp(message: string): void {
   window.open(url, '_blank', 'noopener,noreferrer');
 
   // Catat konversi Google Ads
-  const googleWindow = window as GoogleTagWindow;
-
-  if (typeof googleWindow.gtag === 'function') {
-    googleWindow.gtag('event', 'conversion', {
-      send_to: GOOGLE_ADS_SEND_TO,
-    });
-  }
+  trackWhatsAppConversion();
 }
 
 export function buildContactFormWhatsAppMessage(fields: {

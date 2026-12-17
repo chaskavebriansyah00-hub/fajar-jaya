@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 
 import { fadeUp, staggerContainer } from '@/utils/animations';
+import { trackWhatsAppConversion } from '@/utils/whatsapp';
 
 const serviceAreas = [
   {
@@ -221,6 +222,7 @@ export default function ServiceAreaSection() {
                 href="https://wa.me/6281586191177"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppConversion()}
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#438FCB] px-5 py-3 text-xs font-bold text-white shadow-md shadow-[#438FCB]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#287CB9] hover:shadow-lg"
               >
                 Hubungi Kami

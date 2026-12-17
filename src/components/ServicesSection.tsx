@@ -1,6 +1,7 @@
 
 import { motion } from 'framer-motion';
 import { fadeUp, staggerContainer } from '@/utils/animations';
+import { trackWhatsAppConversion } from '@/utils/whatsapp';
 
 const whatsappNumber = '6281586191177';
 
@@ -106,6 +107,7 @@ export default function ServicesSection() {
                   href={`https://wa.me/${whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppConversion()}
                   className="mt-5 inline-block text-[11px] font-bold text-black transition-colors hover:text-white"
                 >
                   → WHATSAPP

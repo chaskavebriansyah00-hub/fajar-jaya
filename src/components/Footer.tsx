@@ -5,6 +5,7 @@ import {
   Clock,
   ArrowUpRight,
 } from 'lucide-react';
+import { trackWhatsAppConversion } from '@/utils/whatsapp';
 
 const services = [
   'Cuci AC',
@@ -27,6 +28,8 @@ const whatsappNumber = '6281586191177';
 const whatsappMessage = encodeURIComponent(
   'Halo Fajar Jaya Service, saya ingin berkonsultasi mengenai layanan AC.'
 );
+
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
 export default function Footer() {
   return (
@@ -118,9 +121,10 @@ export default function Footer() {
               </p>
 
               <a
-                href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppConversion()}
                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#438FCB] px-5 py-3 text-xs font-bold text-white transition-all hover:bg-[#327FB9] hover:shadow-lg"
               >
                 Hubungi Kami

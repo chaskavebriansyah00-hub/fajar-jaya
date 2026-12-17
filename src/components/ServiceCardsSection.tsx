@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { Settings } from 'lucide-react';
 import { fadeUp } from '@/utils/animations';
+import { trackWhatsAppConversion } from '@/utils/whatsapp';
 
 type Service = {
   name: string;
@@ -393,6 +394,7 @@ export default function ServiceCardsSection() {
                     href={createWhatsAppLink(service.name)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsAppConversion()}
                     className="mt-3 inline-flex min-w-[155px] items-center justify-center gap-2 rounded-md px-5 py-2.5 text-xs font-bold text-white transition-all duration-300 hover:opacity-85 hover:scale-[1.03]"
                     style={{ backgroundColor: accent }}
                   >
