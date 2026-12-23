@@ -15,46 +15,51 @@ import ServicePriceSection from '@/components/ServicePriceSection';
 import ServicesSection from '@/components/ServicesSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import BrandMarquee from '@/components/BrandMarquee';
+import Preloader from '@/components/Preloader';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-ivory overflow-x-hidden">
-      <Navbar />
+    <>
+      <Preloader />
 
-      <main>
-        <HeroSection />
+      <div className="min-h-screen bg-ivory overflow-x-hidden">
+        <Navbar />
 
-        <BrandMarquee />
+        <main>
+          <HeroSection />
 
-        <AboutSection />
+          <BrandMarquee />
 
-        <ServicesSection />
+          <AboutSection />
 
-        {/* Card detail layanan */}
-        <ServiceCardsSection />
+          <ServicesSection />
 
-        {/* Mengapa Harus Memilih Kami */}
-        <AdvantagesSection />
+          {/* Card detail layanan */}
+          <ServiceCardsSection />
 
-        {/* Tabel daftar harga lama, tetap dipertahankan */}
-        <ServicePriceSection />
+          {/* Mengapa Harus Memilih Kami */}
+          <AdvantagesSection />
 
-        <ProcessSection />
+          {/* Tabel daftar harga lama, tetap dipertahankan */}
+          <ServicePriceSection />
 
-        <GallerySection />
+          <ProcessSection />
 
-        <ServiceAreaSection />
+          <GallerySection />
 
-        <TestimonialsSection />
+          <ServiceAreaSection />
 
-        <FAQSection />
+          <TestimonialsSection />
 
-        <ContactSection />
-      </main>
+          <FAQSection />
 
-      <Footer />
+          <ContactSection />
+        </main>
 
-      <FloatingWhatsAppButton />
-    </div>
+        <Footer />
+
+        <FloatingWhatsAppButton />
+      </div>
+    </>
   );
 }
