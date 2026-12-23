@@ -22,7 +22,7 @@ export default function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.7, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#FFF8F1]"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden bg-[#FFF8F1]"
         >
           {/* Background glow */}
           <div className="absolute h-[320px] w-[320px] rounded-full bg-orange-300/20 blur-[100px]" />
@@ -40,7 +40,7 @@ export default function Preloader() {
               }}
               animate={{
                 y: [0, -35, 0],
-                x: [0, (i % 2 === 0 ? 20 : -20), 0],
+                x: [0, i % 2 === 0 ? 20 : -20, 0],
                 opacity: [0.15, 0.8, 0.15],
                 scale: [0.7, 1.3, 0.7],
               }}
@@ -118,6 +118,30 @@ export default function Preloader() {
               }}
             />
           </div>
+
+          {/* Loading text */}
+          <motion.div
+            className="relative mt-10 flex flex-col items-center gap-3"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <h2 className="text-center text-sm font-bold tracking-[0.18em] text-orange-700 sm:text-base">
+              LAYANAN TERBAIK SEGERA HADIR
+            </h2>
+
+            <motion.p
+              className="text-[10px] font-medium tracking-[0.25em] text-orange-400"
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+            >
+              MOHON TUNGGU SEBENTAR...
+            </motion.p>
+          </motion.div>
 
           {/* Loading progress */}
           <div className="absolute bottom-20 w-40">
