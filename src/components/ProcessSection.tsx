@@ -5,7 +5,7 @@ import { openWhatsApp } from '@/utils/whatsapp';
 import { staggerContainer, fadeUp, viewportOnce } from '@/utils/animations';
 
 const consultMessage =
-  'Halo FAJAR JAYA SERVICE, saya ingin memulai konsultasi mengenai layanan service.';
+  'Halo Admin, saya ingin memulai konsultasi mengenai layanan service.';
 
 export default function ProcessSection() {
   return (

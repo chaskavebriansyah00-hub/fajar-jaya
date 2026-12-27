@@ -7,7 +7,7 @@ import { useActiveSection } from '@/hooks/useActiveSection';
 import { openWhatsApp } from '@/utils/whatsapp';
 
 const defaultConsultMessage =
-  'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service.';
+  'Halo Admin, saya ingin berkonsultasi mengenai layanan service.';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);

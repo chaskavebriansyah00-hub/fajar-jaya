@@ -26,7 +26,7 @@ const phoneNumber = '081586191177';
 const whatsappNumber = '6281586191177';
 
 const whatsappMessage = encodeURIComponent(
-  'Halo Fajar Jaya Service, saya ingin berkonsultasi mengenai layanan AC.'
+  'Halo Admin, saya ingin berkonsultasi mengenai layanan AC.'
 );
 
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
@@ -148,7 +148,7 @@ export default function Footer() {
             </p>
 
             <p className="text-xs font-semibold text-blue-100">
-              By ExE Web
+              By Fajar Jaya Service
             </p>
 
           </div>

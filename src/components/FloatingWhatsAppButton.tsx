@@ -5,7 +5,7 @@ import { businessConfig } from '@/config/business';
 import { openWhatsApp } from '@/utils/whatsapp';
 
 const defaultConsultMessage =
-  'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service.';
+  'Halo Admin, saya ingin berkonsultasi mengenai layanan service.';
 
 const phoneNumber = '081586191177';
 

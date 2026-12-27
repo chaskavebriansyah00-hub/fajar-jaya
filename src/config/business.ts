@@ -59,7 +59,7 @@ export const services: ServiceItem[] = [
     ],
     image: '/service-kulkas.jpg',
     whatsappMessage:
-      'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service kulkas.',
+      'Halo Admin, saya ingin berkonsultasi mengenai layanan service kulkas.',
   },
   {
     number: '02',
@@ -78,7 +78,7 @@ export const services: ServiceItem[] = [
     image:
       'https://images.pexels.com/photos/4386143/pexels-photo-4386143.jpeg?auto=compress&cs=tinysrgb&w=900',
     whatsappMessage:
-      'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service mesin cuci.',
+      'Halo Admin, saya ingin berkonsultasi mengenai layanan service mesin cuci.',
   },
   {
     number: '03',
@@ -96,7 +96,7 @@ export const services: ServiceItem[] = [
     ],
     image: '/service-pompa.jpg',
     whatsappMessage:
-      'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service pompa air.',
+      'Halo Admin, saya ingin berkonsultasi mengenai layanan service pompa air.',
   },
 ];
 

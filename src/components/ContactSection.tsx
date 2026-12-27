@@ -195,7 +195,7 @@ export default function ContactSection() {
                 onClick={(e) => {
                   e.preventDefault();
                   openWhatsApp(
-                    'Halo FAJAR JAYA SERVICE, saya ingin berkonsultasi mengenai layanan service AC.'
+                    'Halo Admin, saya ingin berkonsultasi mengenai layanan service AC.'
                   );
                 }}
                 className="mt-2 inline-flex items-center gap-2 font-body text-lg text-white hover:text-bronze transition-colors"

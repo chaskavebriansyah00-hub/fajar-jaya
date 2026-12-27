@@ -297,7 +297,7 @@ export default function ServiceCardsSection() {
   const whatsappNumber = '6281586191177';
 
   const createWhatsAppLink = (serviceName: string) => {
-    const message = `Halo FAJAR JAYA SERVICE, saya ingin memesan layanan ${serviceName}. Mohon informasi lebih lanjut.`;
+    const message = `Halo Admin, saya ingin memesan layanan ${serviceName}. Mohon informasi lebih lanjut.`;
     return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   };
 
