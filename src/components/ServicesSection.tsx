@@ -19,10 +19,16 @@ const services = [
       'Dengan keahlian kami dalam pemeliharaan dan perbaikan AC, kami siap membantu Anda mengatasi berbagai masalah yang mungkin terjadi. Tim teknisi berpengalaman kami akan melakukan pemeriksaan menyeluruh, perbaikan yang tepat, dan perawatan berkala agar AC Anda tetap berfungsi optimal.',
   },
   {
-    title: 'Jasa Bongkar Pasang AC',
+    title: 'Jasa Bongkar AC',
     image: '/bongkar-pasang-ac.png',
     description:
-      'Apakah Anda membutuhkan pemasangan atau pembongkaran AC yang profesional dan terpercaya? Kami siap membantu dengan presisi dan kehati-hatian, memastikan unit AC dapat dipasang, dibongkar, atau dipindahkan dengan aman sesuai kebutuhan Anda.',
+      'Kami melayani pembongkaran unit AC indoor maupun outdoor dengan tenaga teknisi berpengalaman. Proses dilakukan secara hati-hati dan profesional untuk menjaga kondisi unit, sambungan, serta komponen AC agar aman saat dilepas dan siap dipindahkan atau dipasang kembali.',
+  },
+  {
+    title: 'Jasa Pasang AC',
+    image: '/bongkar-pasang-ac.png',
+    description:
+      'Kami menyediakan layanan pemasangan AC untuk rumah, kantor, dan bangunan lainnya. Pemasangan dilakukan dengan teliti, mulai dari penempatan unit indoor dan outdoor, pemasangan pipa, hingga pemeriksaan fungsi AC agar dapat bekerja dengan baik dan optimal.',
   },
 ];
 
@@ -61,9 +67,9 @@ export default function ServicesSection() {
             Selamat! FAJAR JAYA SERVICE hadir dengan layanan
             profesional dalam bidang perawatan dan perbaikan AC.
             Kami adalah penyedia jasa terpercaya untuk berbagai
-            kebutuhan Anda, termasuk cuci AC, service AC, dan
-            bongkar pasang AC. Dengan pengalaman dan teknisi
-            terlatih, kami berkomitmen memberikan pelayanan
+            kebutuhan Anda, termasuk cuci AC, service AC,
+            bongkar AC, dan pasang AC. Dengan pengalaman dan
+            teknisi terlatih, kami berkomitmen memberikan pelayanan
             profesional, teliti, dan mudah dimengerti. Percayakan
             kebutuhan AC Anda kepada FAJAR JAYA SERVICE untuk
             mendapatkan hasil pengerjaan yang optimal. Hubungi
@@ -71,19 +77,17 @@ export default function ServicesSection() {
           </motion.p>
         </motion.div>
 
-        {/* KARTU LAYANAN */}
+        {/* 4 KARTU LAYANAN */}
         <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 md:gap-10">
 
-          {services.map((service, index) => (
+          {services.map((service) => (
             <motion.article
               key={service.title}
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
-              className={`mx-auto flex h-full w-full max-w-[430px] flex-col overflow-hidden rounded-sm border border-[#222222] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${
-                index === 2 ? 'md:col-span-2' : ''
-              }`}
+              className="mx-auto flex h-full w-full max-w-[430px] flex-col overflow-hidden rounded-sm border border-[#222222] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
             >
 
               {/* FOTO LAYANAN */}
