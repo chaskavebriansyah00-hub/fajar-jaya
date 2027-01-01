@@ -3,50 +3,72 @@ import { motion } from 'framer-motion';
 import { businessConfig } from '@/config/business';
 import { openWhatsApp } from '@/utils/whatsapp';
 
+const phoneNumber = '081586191177';
+
 const defaultConsultMessage =
   'Halo Admin, saya ingin berkonsultasi mengenai layanan service.';
-
-const phoneNumber = '081586191177';
 
 export default function FloatingWhatsAppButton() {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.2, duration: 0.5 }}
-      className="fixed bottom-6 right-4 md:right-6 z-40 w-[min(90vw,360px)] flex items-center justify-between gap-[10%]"
+      initial={{ opacity: 0, x: -30 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 1, duration: 0.5 }}
+      className="fixed bottom-20 left-4 z-40 flex flex-col items-start gap-3"
     >
-      {/* Tombol Telepon */}
+      {/* FLOATING TELEPON */}
       <motion.a
         href={`tel:${phoneNumber}`}
-        whileHover={{ scale: 1.05 }}
+        whileHover={{ scale: 1.06, x: 4 }}
         whileTap={{ scale: 0.95 }}
-        aria-label="Telepon FAJAR JAYA SERVICE"
-        className="flex flex-[0_0_45%] items-center justify-center gap-2 rounded-lg px-3 py-3.5 font-body text-sm font-bold shadow-lg shadow-black/20 border border-orange-400/30 bg-orange-500 text-white"
+        aria-label="Klik di sini untuk menghubungi melalui telepon"
+        className="flex h-[36px] w-[124px] items-center gap-1 rounded-md bg-[#0799CE] pr-1.5 shadow-md shadow-black/20"
       >
         <img
           src="/floating-tlp.gif"
           alt=""
-          className="h-8 w-8 shrink-0 object-contain"
+          className="h-[34px] w-[34px] shrink-0 rounded-full object-contain"
         />
-        <span>Telepon</span>
+
+        <div className="flex flex-col justify-center leading-none">
+          <span className="text-[10px] font-extrabold text-white">
+            KLIK DISINI!
+          </span>
+          <span className="mt-[3px] text-[6px] font-semibold text-white">
+            Untuk Menghubungi Kami
+          </span>
+          <span className="mt-[2px] text-[6px] font-semibold text-white">
+            Via Telepon
+          </span>
+        </div>
       </motion.a>
 
-      {/* Tombol WhatsApp */}
+      {/* FLOATING WHATSAPP */}
       <motion.button
         type="button"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
         onClick={() => openWhatsApp(defaultConsultMessage)}
-        aria-label={`Hubungi ${businessConfig.name} melalui WhatsApp`}
-        className="flex flex-[0_0_45%] items-center justify-center gap-2 rounded-lg px-3 py-3.5 font-body text-sm font-bold shadow-lg shadow-black/20 border border-green-500/30 bg-green-600 text-white"
+        whileHover={{ scale: 1.06, x: 4 }}
+        whileTap={{ scale: 0.95 }}
+        aria-label={`Klik di sini untuk menghubungi ${businessConfig.name} melalui WhatsApp`}
+        className="flex h-[36px] w-[124px] items-center gap-1 rounded-md bg-[#20B52A] pr-1.5 shadow-md shadow-black/20"
       >
         <img
           src="/floating-wa.gif"
           alt=""
-          className="h-8 w-8 shrink-0 object-contain"
+          className="h-[34px] w-[34px] shrink-0 rounded-full object-contain"
         />
-        <span>WhatsApp</span>
+
+        <div className="flex flex-col justify-center leading-none text-left">
+          <span className="text-[10px] font-extrabold text-white">
+            KLIK DISINI!
+          </span>
+          <span className="mt-[3px] text-[6px] font-semibold text-white">
+            Untuk Menghubungi Kami
+          </span>
+          <span className="mt-[2px] text-[6px] font-semibold text-white">
+            Via WhatsApp
+          </span>
+        </div>
       </motion.button>
     </motion.div>
   );
