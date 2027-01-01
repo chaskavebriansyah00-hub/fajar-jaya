@@ -69,127 +69,126 @@ export default function FAQSection() {
       <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#D8EEFC] opacity-60 blur-3xl" />
 
       <div className="container-editorial relative">
-        <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
 
-          {/* Bagian kiri */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="lg:sticky lg:top-28"
-          >
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#438FCB]" />
-              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#438FCB]">
-                FAQ
-              </span>
-            </div>
+        {/* Judul FAQ di bagian atas */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="mx-auto mb-12 max-w-3xl text-center md:mb-16"
+        >
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <span className="h-px w-9 bg-[#438FCB]" />
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#438FCB]">
+              FAQ
+            </span>
+            <span className="h-px w-9 bg-[#438FCB]" />
+          </div>
 
-            <h2 className="max-w-md text-3xl font-bold leading-tight text-[#173653] md:text-4xl lg:text-[42px]">
-              Pertanyaan yang Sering Diajukan.
-            </h2>
+          <h2 className="text-3xl font-bold leading-tight text-[#173653] md:text-4xl lg:text-[42px]">
+            Pertanyaan yang Sering Diajukan.
+          </h2>
 
-            <div className="mt-5 h-1 w-16 rounded-full bg-[#438FCB]" />
+          <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-[#438FCB]" />
 
-            <p className="mt-6 max-w-md text-sm leading-7 text-[#71869A] md:text-base">
-              Temukan informasi seputar layanan Fajar Jaya Service,
-              mulai dari perbaikan, perawatan, pemasangan, hingga
-              biaya dan garansi pekerjaan. Kami siap membantu
-              kebutuhan AC Anda.
-            </p>
-          </motion.div>
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#71869A] md:text-base">
+            Temukan informasi seputar layanan Fajar Jaya Service,
+            mulai dari perbaikan, perawatan, pemasangan, hingga
+            biaya dan garansi pekerjaan. Kami siap membantu
+            kebutuhan AC Anda.
+          </p>
+        </motion.div>
 
-          {/* Bagian kanan: FAQ Accordion */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="space-y-3"
-          >
-            {faqs.map((faq, index) => {
-              const isOpen = openIndex === index;
+        {/* FAQ Accordion satu kolom */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          className="mx-auto w-full max-w-4xl space-y-3"
+        >
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
 
-              return (
-                <motion.div
-                  key={faq.question}
-                  layout
-                  className={`overflow-hidden rounded-xl border bg-white transition-all duration-300 ${
-                    isOpen
-                      ? 'border-[#438FCB] shadow-[0_8px_25px_rgba(67,143,203,0.10)]'
-                      : 'border-[#DFEAF2] shadow-sm hover:border-[#A9D2EC] hover:shadow-md'
-                  }`}
+            return (
+              <motion.div
+                key={faq.question}
+                layout
+                className={`overflow-hidden rounded-xl border bg-white transition-all duration-300 ${
+                  isOpen
+                    ? 'border-[#438FCB] shadow-[0_8px_25px_rgba(67,143,203,0.10)]'
+                    : 'border-[#DFEAF2] shadow-sm hover:border-[#A9D2EC] hover:shadow-md'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenIndex(isOpen ? null : index)
+                  }
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left md:px-6"
                 >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenIndex(isOpen ? null : index)
-                    }
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left md:px-6"
+                  <span
+                    className={`text-sm font-semibold leading-6 transition-colors md:text-[15px] ${
+                      isOpen
+                        ? 'text-[#438FCB]'
+                        : 'text-[#173653]'
+                    }`}
                   >
-                    <span
-                      className={`text-sm font-semibold leading-6 transition-colors md:text-[15px] ${
-                        isOpen
-                          ? 'text-[#438FCB]'
-                          : 'text-[#173653]'
-                      }`}
-                    >
-                      {faq.question}
-                    </span>
+                    {faq.question}
+                  </span>
 
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                        isOpen
-                          ? 'bg-[#438FCB] text-white'
-                          : 'bg-[#EAF6FF] text-[#438FCB]'
-                      }`}
-                    >
-                      {isOpen ? (
-                        <Minus size={17} strokeWidth={2.5} />
-                      ) : (
-                        <Plus size={17} strokeWidth={2.5} />
-                      )}
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="answer"
-                        initial={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        animate={{
-                          height: 'auto',
-                          opacity: 1,
-                        }}
-                        exit={{
-                          height: 0,
-                          opacity: 0,
-                        }}
-                        transition={{
-                          duration: 0.3,
-                          ease: 'easeInOut',
-                        }}
-                        className="overflow-hidden"
-                      >
-                        <div className="mx-5 border-t border-[#EDF2F6] md:mx-6" />
-
-                        <p className="px-5 pb-6 pt-4 text-sm leading-7 text-[#71869A] md:px-6">
-                          {faq.answer}
-                        </p>
-                      </motion.div>
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                      isOpen
+                        ? 'bg-[#438FCB] text-white'
+                        : 'bg-[#EAF6FF] text-[#438FCB]'
+                    }`}
+                  >
+                    {isOpen ? (
+                      <Minus size={17} strokeWidth={2.5} />
+                    ) : (
+                      <Plus size={17} strokeWidth={2.5} />
                     )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-          </motion.div>
+                  </span>
+                </button>
 
-        </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="answer"
+                      initial={{
+                        height: 0,
+                        opacity: 0,
+                      }}
+                      animate={{
+                        height: 'auto',
+                        opacity: 1,
+                      }}
+                      exit={{
+                        height: 0,
+                        opacity: 0,
+                      }}
+                      transition={{
+                        duration: 0.3,
+                        ease: 'easeInOut',
+                      }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mx-5 border-t border-[#EDF2F6] md:mx-6" />
+
+                      <p className="px-5 pb-6 pt-4 text-sm leading-7 text-[#71869A] md:px-6">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </motion.div>
+
       </div>
     </section>
   );
