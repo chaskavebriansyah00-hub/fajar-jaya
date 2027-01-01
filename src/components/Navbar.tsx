@@ -9,6 +9,15 @@ import { openWhatsApp } from '@/utils/whatsapp';
 const defaultConsultMessage =
   'Halo Admin, saya ingin berkonsultasi mengenai layanan service.';
 
+// Khusus menu hamburger
+const mobileNavItems = [
+  { id: 'beranda', label: 'Beranda' },
+  { id: 'layanan', label: 'Layanan' },
+  { id: 'harga', label: 'Daftar Harga' },
+  { id: 'galeri', label: 'Galeri' },
+  { id: 'kontak', label: 'Kontak' },
+];
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -48,7 +57,7 @@ export default function Navbar() {
     }
   };
 
-  // Animasi tulisan WhatsApp: oranye dan putih
+  // Animasi tulisan WhatsApp
   const whatsappTextAnimation = {
     color: ['#F97316', '#FFFFFF'],
   };
@@ -70,7 +79,7 @@ export default function Navbar() {
           duration: 0.6,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="fixed inset-x-0 top-0 z-50 bg-[#E5E7EB]/95 backdrop-blur-md border-b border-[#D1D5DB] transition-colors duration-300"
+        className="fixed inset-x-0 top-0 z-50 border-b border-[#D1D5DB] bg-[#E5E7EB]/95 backdrop-blur-md transition-colors duration-300"
       >
         <nav className="container-editorial flex items-center justify-between gap-3 py-4 md:py-5">
 
@@ -78,18 +87,18 @@ export default function Navbar() {
           <a
             href="#beranda"
             onClick={(e) => handleNavClick(e, 'beranda')}
-            className="flex items-center shrink-0 group"
+            className="group flex shrink-0 items-center"
             aria-label="Beranda"
           >
             <img
               src="/logo-logo-web.png"
               alt="FAJAR JAYA SERVICE"
-              className="h-10 md:h-12 w-auto max-w-[150px] object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-10 w-auto max-w-[150px] object-contain transition-transform duration-300 group-hover:scale-105 md:h-12"
             />
           </a>
 
           {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center gap-7">
+          <ul className="hidden items-center gap-7 lg:flex">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
@@ -117,7 +126,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => openWhatsApp(defaultConsultMessage)}
-            className="hidden lg:inline-flex items-center gap-2 bg-[#16A34A] px-5 py-2.5 rounded-modern font-body text-[13px] font-semibold text-white transition-colors duration-300 hover:bg-[#15803D] shadow-sm"
+            className="hidden items-center gap-2 rounded-modern bg-[#16A34A] px-5 py-2.5 font-body text-[13px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-[#15803D] lg:inline-flex"
           >
             <img
               src={businessConfig.whatsappLogo}
@@ -135,13 +144,13 @@ export default function Navbar() {
           </button>
 
           {/* Mobile Right Actions */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
 
             {/* Mobile WhatsApp */}
             <button
               type="button"
               onClick={() => openWhatsApp(defaultConsultMessage)}
-              className="inline-flex items-center justify-center gap-1.5 bg-[#16A34A] px-3 py-2.5 rounded-md font-body text-[12px] font-semibold shadow-sm transition-colors hover:bg-[#15803D]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#16A34A] px-3 py-2.5 font-body text-[12px] font-semibold shadow-sm transition-colors hover:bg-[#15803D]"
             >
               <img
                 src={businessConfig.whatsappLogo}
@@ -160,6 +169,7 @@ export default function Navbar() {
 
             {/* Mobile Hamburger */}
             <button
+              type="button"
               className="flex flex-col items-end justify-center gap-1.5 p-2"
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu"
@@ -182,17 +192,17 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[60] lg:hidden bg-ivory flex flex-col"
+            className="fixed inset-0 z-[60] flex flex-col bg-ivory lg:hidden"
           >
 
             {/* Menu Header */}
-            <div className="flex-shrink-0 flex items-center justify-between px-5 sm:px-7 py-5 border-b border-beige">
+            <div className="flex flex-shrink-0 items-center justify-between border-b border-beige px-5 py-5 sm:px-7">
 
               {/* Logo */}
               <a
                 href="#beranda"
                 onClick={(e) => handleNavClick(e, 'beranda')}
-                className="flex items-center shrink-0"
+                className="flex shrink-0 items-center"
               >
                 <img
                   src="/logo-logo-web.png"
@@ -203,8 +213,9 @@ export default function Navbar() {
 
               {/* Close Button */}
               <button
+                type="button"
                 onClick={() => setMobileOpen(false)}
-                className="p-2 text-espresso hover:text-bronze transition-colors"
+                className="p-2 text-espresso transition-colors hover:text-bronze"
                 aria-label="Tutup menu"
               >
                 <X className="h-7 w-7" strokeWidth={1.7} />
@@ -212,10 +223,12 @@ export default function Navbar() {
 
             </div>
 
-            {/* Navigation Links */}
-            <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-8 py-8">
-              <ul className="flex flex-col gap-1 max-w-2xl mx-auto">
-                {navItems.map((item, i) => (
+            {/* Navigation Links: 5 Menu */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-8 sm:px-8">
+
+              <ul className="mx-auto flex max-w-2xl flex-col gap-1">
+
+                {mobileNavItems.map((item, i) => (
                   <motion.li
                     key={item.id}
                     initial={{ opacity: 0, x: 20 }}
@@ -228,9 +241,9 @@ export default function Navbar() {
                     <a
                       href={`#${item.id}`}
                       onClick={(e) => handleNavClick(e, item.id)}
-                      className={`block py-4 border-b border-beige/60 font-body text-lg sm:text-xl transition-colors ${
+                      className={`block border-b border-beige/60 py-5 font-body text-lg transition-colors sm:text-xl ${
                         activeSection === item.id
-                          ? 'text-bronze font-medium'
+                          ? 'font-semibold text-bronze'
                           : 'text-espresso/85 hover:text-bronze'
                       }`}
                     >
@@ -238,7 +251,9 @@ export default function Navbar() {
                     </a>
                   </motion.li>
                 ))}
+
               </ul>
+
             </div>
 
           </motion.div>
