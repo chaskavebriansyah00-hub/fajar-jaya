@@ -8,8 +8,6 @@ import Footer from '@/components/Footer';
 import GallerySection from '@/components/GallerySection';
 import HeroSection from '@/components/HeroSection';
 import Navbar from '@/components/Navbar';
-import ProcessSection from '@/components/ProcessSection';
-import ServiceAreaSection from '@/components/ServiceAreaSection';
 import ServiceCardsSection from '@/components/ServiceCardsSection';
 import ServicePriceSection from '@/components/ServicePriceSection';
 import ServicesSection from '@/components/ServicesSection';
@@ -40,14 +38,10 @@ export default function App() {
           {/* Mengapa Harus Memilih Kami */}
           <AdvantagesSection />
 
-          {/* Tabel daftar harga lama, tetap dipertahankan */}
+          {/* Tabel daftar harga */}
           <ServicePriceSection />
 
-          <ProcessSection />
-
           <GallerySection />
-
-          <ServiceAreaSection />
 
           <TestimonialsSection />
 
