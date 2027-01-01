@@ -57,9 +57,11 @@ export default function ServicePriceSection() {
   return (
     <section
       id="harga-layanan"
-      className="scroll-mt-20 bg-[#F4F9FF] py-16 md:py-24"
+      className="scroll-mt-20 bg-[#F1F3F5] py-16 md:py-24"
     >
       <div className="container-editorial">
+
+        {/* JUDUL */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -67,19 +69,21 @@ export default function ServicePriceSection() {
           viewport={viewportOnce}
           className="mb-8"
         >
-          <h2 className="text-2xl font-bold leading-tight text-[#173653] md:text-3xl">
+          <h2 className="text-2xl font-bold leading-tight text-[#263238] md:text-3xl">
             Daftar Harga Layanan FAJAR JAYA SERVICE
           </h2>
         </motion.div>
 
+        {/* TABEL HARGA */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="w-full overflow-hidden rounded-lg border border-[#DCE5ED] bg-white shadow-sm"
+          className="w-full overflow-hidden rounded-lg border border-[#C8CDD2] bg-[#E9ECEF] shadow-sm"
         >
           <table className="w-full table-fixed border-collapse text-left">
+
             <colgroup>
               <col className="w-[8%]" />
               <col className="w-[43%]" />
@@ -87,38 +91,43 @@ export default function ServicePriceSection() {
               <col className="w-[20%]" />
             </colgroup>
 
+            {/* HEADER */}
             <thead>
-              <tr className="border-b border-[#DCE5ED] bg-[#F8FAFC]">
-                <th className="px-1.5 py-3 text-center text-[13px] font-semibold text-[#34495E] sm:px-3">
+              <tr className="border-b border-[#C3C8CE] bg-[#DDE1E5]">
+                <th className="px-1.5 py-3 text-center text-[13px] font-semibold text-[#263238] sm:px-3">
                   No
                 </th>
-                <th className="px-1.5 py-3 text-[13px] font-semibold text-[#34495E] sm:px-3">
+
+                <th className="px-1.5 py-3 text-[13px] font-semibold text-[#263238] sm:px-3">
                   Jasa
                 </th>
-                <th className="px-1 py-3 text-right text-[13px] font-semibold text-[#34495E] sm:px-3">
+
+                <th className="px-1 py-3 text-right text-[13px] font-semibold text-[#263238] sm:px-3">
                   Harga
                 </th>
-                <th className="px-1 py-3 text-center text-[13px] font-semibold text-[#34495E] sm:px-3">
+
+                <th className="px-1 py-3 text-center text-[13px] font-semibold text-[#263238] sm:px-3">
                   Info
                 </th>
               </tr>
             </thead>
 
+            {/* ISI TABEL */}
             <tbody>
               {services.map((service, index) => (
                 <tr
                   key={`${service.name}-${index}`}
-                  className="border-b border-[#E5E7EB] transition-colors hover:bg-[#F4F9FF]"
+                  className="border-b border-[#D2D6DA] bg-[#ECEFF1] transition-colors duration-200 hover:bg-[#DDE1E5]"
                 >
-                  <td className="px-1.5 py-3 text-center text-[13px] text-[#526273] sm:px-3">
+                  <td className="px-1.5 py-3 text-center text-[13px] text-[#45545F] sm:px-3">
                     {index + 1}
                   </td>
 
-                  <td className="break-words px-1.5 py-3 text-[13px] font-medium leading-snug text-[#34495E] sm:px-3">
+                  <td className="break-words px-1.5 py-3 text-[13px] font-medium leading-snug text-[#263238] sm:px-3">
                     {service.name}
                   </td>
 
-                  <td className="whitespace-nowrap px-1 py-3 text-right text-[13px] font-medium text-[#34495E] sm:px-3">
+                  <td className="whitespace-nowrap px-1 py-3 text-right text-[13px] font-medium text-[#263238] sm:px-3">
                     {service.price}
                   </td>
 
@@ -136,13 +145,16 @@ export default function ServicePriceSection() {
                 </tr>
               ))}
             </tbody>
+
           </table>
         </motion.div>
 
-        <p className="mt-5 text-xs leading-6 text-[#60778D]">
+        {/* CATATAN */}
+        <p className="mt-5 text-xs leading-6 text-[#526273]">
           * Harga dapat dikonfirmasi kembali kepada teknisi sesuai kondisi
           unit dan kebutuhan pengerjaan. Hubungi kami untuk informasi lebih lanjut.
         </p>
+
       </div>
     </section>
   );
