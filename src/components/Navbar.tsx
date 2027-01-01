@@ -48,6 +48,18 @@ export default function Navbar() {
     }
   };
 
+  // Animasi tulisan WhatsApp: oranye dan putih
+  const whatsappTextAnimation = {
+    color: ['#F97316', '#FFFFFF'],
+  };
+
+  const whatsappTextTransition = {
+    duration: 0.35,
+    repeat: Infinity,
+    repeatType: 'reverse' as const,
+    ease: 'linear' as const,
+  };
+
   return (
     <>
       {/* Main Navbar */}
@@ -58,11 +70,7 @@ export default function Navbar() {
           duration: 0.6,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-          scrolled
-            ? 'bg-ivory/95 backdrop-blur-md border-b border-beige/70'
-            : 'bg-transparent'
-        }`}
+        className="fixed inset-x-0 top-0 z-50 bg-[#E5E7EB]/95 backdrop-blur-md border-b border-[#D1D5DB] transition-colors duration-300"
       >
         <nav className="container-editorial flex items-center justify-between gap-3 py-4 md:py-5">
 
@@ -107,15 +115,23 @@ export default function Navbar() {
 
           {/* Desktop WhatsApp */}
           <button
+            type="button"
             onClick={() => openWhatsApp(defaultConsultMessage)}
-            className="hidden lg:inline-flex items-center gap-2 bg-bronze px-5 py-2.5 rounded-modern font-body text-[13px] font-semibold text-white transition-colors duration-300 hover:bg-bronze-dark shadow-sm"
+            className="hidden lg:inline-flex items-center gap-2 bg-[#16A34A] px-5 py-2.5 rounded-modern font-body text-[13px] font-semibold text-white transition-colors duration-300 hover:bg-[#15803D] shadow-sm"
           >
             <img
               src={businessConfig.whatsappLogo}
               alt=""
               className="h-4 w-4 object-contain"
             />
-            WhatsApp
+
+            <motion.span
+              animate={whatsappTextAnimation}
+              transition={whatsappTextTransition}
+              className="font-bold"
+            >
+              WhatsApp
+            </motion.span>
           </button>
 
           {/* Mobile Right Actions */}
@@ -123,15 +139,23 @@ export default function Navbar() {
 
             {/* Mobile WhatsApp */}
             <button
+              type="button"
               onClick={() => openWhatsApp(defaultConsultMessage)}
-              className="inline-flex items-center justify-center gap-1.5 bg-[#183D5C] px-3 py-2.5 rounded-md font-body text-[12px] font-semibold text-white shadow-sm transition-colors hover:bg-[#102F49]"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#16A34A] px-3 py-2.5 rounded-md font-body text-[12px] font-semibold shadow-sm transition-colors hover:bg-[#15803D]"
             >
               <img
                 src={businessConfig.whatsappLogo}
                 alt=""
                 className="h-4 w-4 object-contain"
               />
-              WhatsApp
+
+              <motion.span
+                animate={whatsappTextAnimation}
+                transition={whatsappTextTransition}
+                className="font-bold"
+              >
+                WhatsApp
+              </motion.span>
             </button>
 
             {/* Mobile Hamburger */}
