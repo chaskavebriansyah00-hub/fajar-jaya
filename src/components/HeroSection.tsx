@@ -173,13 +173,11 @@ export default function HeroSection() {
             variants={fadeUp}
             className="mt-4 max-w-xl font-sans text-[15px] font-normal leading-[1.8] text-[#60778D] md:text-base"
           >
-            <strong className="font-semibold text-black">
-              FAJAR JAYA SERVICE
-            </strong>{' '}
-            merupakan penyedia jasa service AC panggilan untuk rumah,
-            apartemen, perkantoran, toko, dan tempat usaha. Kami melayani
-            perawatan, pencucian, perbaikan, serta pemasangan AC dengan
-            mengutamakan kualitas pekerjaan dan kepuasan pelanggan.
+            FAJAR JAYA SERVICE merupakan penyedia jasa service AC
+            panggilan untuk rumah, apartemen, perkantoran, toko,
+            dan tempat usaha. Kami melayani perawatan, pencucian,
+            perbaikan, serta pemasangan AC dengan mengutamakan
+            kualitas pekerjaan dan kepuasan pelanggan.
           </motion.p>
 
           {/* DESKRIPSI KEDUA */}
@@ -188,12 +186,10 @@ export default function HeroSection() {
             className="mt-3 max-w-xl font-sans text-[15px] font-normal leading-[1.8] text-[#60778D] md:text-base"
           >
             Didukung teknisi berpengalaman dan profesional,
-            <strong className="font-semibold text-black">
-              {' '}FAJAR JAYA SERVICE
-            </strong>{' '}
-            berkomitmen memberikan pelayanan yang cepat, teliti, dan
-            terpercaya. Kami siap membantu menjaga performa AC agar
-            tetap dingin, nyaman, dan berfungsi optimal.
+            FAJAR JAYA SERVICE berkomitmen memberikan pelayanan
+            yang cepat, teliti, dan terpercaya. Kami siap membantu
+            menjaga performa AC agar tetap dingin, nyaman, dan
+            berfungsi optimal.
           </motion.p>
 
         </motion.div>
