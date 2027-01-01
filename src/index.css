@@ -4,12 +4,12 @@
 @tailwind utilities;
 
 /* =====================================
-   GLOBAL FONT - INTER
+   GLOBAL FONT - OPEN SANS
 ===================================== */
 
 :root {
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Inter', sans-serif;
+  --font-sans: 'Open Sans', sans-serif;
+  --font-display: 'Open Sans', sans-serif;
 }
 
 @layer base {
@@ -30,8 +30,20 @@
     @apply bg-bronze/25 text-espresso;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-sans);
   }
 }
 
@@ -52,7 +64,7 @@
     letter-spacing: -0.02em;
   }
 
-  /* Pastikan utility font lama memakai Inter */
+  /* Semua utility font menggunakan Open Sans */
   .font-body,
   .font-serif {
     font-family: var(--font-sans);
@@ -63,7 +75,10 @@
   }
 }
 
-/* Custom scrollbar */
+/* =====================================
+   CUSTOM SCROLLBAR
+===================================== */
+
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -81,12 +96,18 @@
   background: #2B7AB8;
 }
 
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
