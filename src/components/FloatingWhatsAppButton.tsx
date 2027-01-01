@@ -19,56 +19,32 @@ export default function FloatingWhatsAppButton() {
       {/* FLOATING TELEPON */}
       <motion.a
         href={`tel:${phoneNumber}`}
-        whileHover={{ scale: 1.06, x: 4 }}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        aria-label="Klik di sini untuk menghubungi melalui telepon"
-        className="flex h-[36px] w-[124px] items-center gap-1 rounded-md bg-[#0799CE] pr-1.5 shadow-md shadow-black/20"
+        aria-label="Telepon FAJAR JAYA SERVICE"
+        className="block w-[124px] shadow-md rounded-md overflow-hidden"
       >
         <img
           src="/floating-tlp.gif"
-          alt=""
-          className="h-[34px] w-[34px] shrink-0 rounded-full object-contain"
+          alt="Klik di sini untuk menghubungi melalui telepon"
+          className="block w-full h-auto object-contain"
         />
-
-        <div className="flex flex-col justify-center leading-none">
-          <span className="text-[10px] font-extrabold text-white">
-            KLIK DISINI!
-          </span>
-          <span className="mt-[3px] text-[6px] font-semibold text-white">
-            Untuk Menghubungi Kami
-          </span>
-          <span className="mt-[2px] text-[6px] font-semibold text-white">
-            Via Telepon
-          </span>
-        </div>
       </motion.a>
 
       {/* FLOATING WHATSAPP */}
       <motion.button
         type="button"
         onClick={() => openWhatsApp(defaultConsultMessage)}
-        whileHover={{ scale: 1.06, x: 4 }}
+        whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        aria-label={`Klik di sini untuk menghubungi ${businessConfig.name} melalui WhatsApp`}
-        className="flex h-[36px] w-[124px] items-center gap-1 rounded-md bg-[#20B52A] pr-1.5 shadow-md shadow-black/20"
+        aria-label={`Hubungi ${businessConfig.name} melalui WhatsApp`}
+        className="block w-[124px] shadow-md rounded-md overflow-hidden"
       >
         <img
           src="/floating-wa.gif"
-          alt=""
-          className="h-[34px] w-[34px] shrink-0 rounded-full object-contain"
+          alt="Klik di sini untuk menghubungi melalui WhatsApp"
+          className="block w-full h-auto object-contain"
         />
-
-        <div className="flex flex-col justify-center leading-none text-left">
-          <span className="text-[10px] font-extrabold text-white">
-            KLIK DISINI!
-          </span>
-          <span className="mt-[3px] text-[6px] font-semibold text-white">
-            Untuk Menghubungi Kami
-          </span>
-          <span className="mt-[2px] text-[6px] font-semibold text-white">
-            Via WhatsApp
-          </span>
-        </div>
       </motion.button>
     </motion.div>
   );
