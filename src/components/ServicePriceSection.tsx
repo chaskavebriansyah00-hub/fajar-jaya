@@ -57,7 +57,7 @@ export default function ServicePriceSection() {
   return (
     <section
       id="harga-layanan"
-      className="scroll-mt-20 bg-[#F1F3F5] py-16 md:py-24"
+      className="scroll-mt-20 bg-[#343A40] py-16 md:py-24"
     >
       <div className="container-editorial">
 
@@ -69,7 +69,7 @@ export default function ServicePriceSection() {
           viewport={viewportOnce}
           className="mb-8"
         >
-          <h2 className="text-2xl font-bold leading-tight text-[#263238] md:text-3xl">
+          <h2 className="text-2xl font-bold leading-tight text-white md:text-3xl">
             Daftar Harga Layanan FAJAR JAYA SERVICE
           </h2>
         </motion.div>
@@ -80,7 +80,7 @@ export default function ServicePriceSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="w-full overflow-hidden rounded-lg border border-[#C8CDD2] bg-[#E9ECEF] shadow-sm"
+          className="w-full overflow-hidden rounded-lg border border-[#60676E] bg-[#3F454B] shadow-lg"
         >
           <table className="w-full table-fixed border-collapse text-left">
 
@@ -93,20 +93,20 @@ export default function ServicePriceSection() {
 
             {/* HEADER */}
             <thead>
-              <tr className="border-b border-[#C3C8CE] bg-[#DDE1E5]">
-                <th className="px-1.5 py-3 text-center text-[13px] font-semibold text-[#263238] sm:px-3">
+              <tr className="border-b border-[#60676E] bg-[#495057]">
+                <th className="px-1.5 py-3 text-center text-[13px] font-semibold text-white sm:px-3">
                   No
                 </th>
 
-                <th className="px-1.5 py-3 text-[13px] font-semibold text-[#263238] sm:px-3">
+                <th className="px-1.5 py-3 text-[13px] font-semibold text-white sm:px-3">
                   Jasa
                 </th>
 
-                <th className="px-1 py-3 text-right text-[13px] font-semibold text-[#263238] sm:px-3">
+                <th className="px-1 py-3 text-right text-[13px] font-semibold text-white sm:px-3">
                   Harga
                 </th>
 
-                <th className="px-1 py-3 text-center text-[13px] font-semibold text-[#263238] sm:px-3">
+                <th className="px-1 py-3 text-center text-[13px] font-semibold text-white sm:px-3">
                   Info
                 </th>
               </tr>
@@ -117,17 +117,17 @@ export default function ServicePriceSection() {
               {services.map((service, index) => (
                 <tr
                   key={`${service.name}-${index}`}
-                  className="border-b border-[#D2D6DA] bg-[#ECEFF1] transition-colors duration-200 hover:bg-[#DDE1E5]"
+                  className="border-b border-[#60676E] bg-[#3F454B] transition-colors duration-200 hover:bg-[#555D65]"
                 >
-                  <td className="px-1.5 py-3 text-center text-[13px] text-[#45545F] sm:px-3">
+                  <td className="px-1.5 py-3 text-center text-[13px] text-[#E1E5E9] sm:px-3">
                     {index + 1}
                   </td>
 
-                  <td className="break-words px-1.5 py-3 text-[13px] font-medium leading-snug text-[#263238] sm:px-3">
+                  <td className="break-words px-1.5 py-3 text-[13px] font-medium leading-snug text-[#F1F3F5] sm:px-3">
                     {service.name}
                   </td>
 
-                  <td className="whitespace-nowrap px-1 py-3 text-right text-[13px] font-medium text-[#263238] sm:px-3">
+                  <td className="whitespace-nowrap px-1 py-3 text-right text-[13px] font-medium text-white sm:px-3">
                     {service.price}
                   </td>
 
@@ -150,7 +150,7 @@ export default function ServicePriceSection() {
         </motion.div>
 
         {/* CATATAN */}
-        <p className="mt-5 text-xs leading-6 text-[#526273]">
+        <p className="mt-5 text-xs leading-6 text-[#D1D7DC]">
           * Harga dapat dikonfirmasi kembali kepada teknisi sesuai kondisi
           unit dan kebutuhan pengerjaan. Hubungi kami untuk informasi lebih lanjut.
         </p>
