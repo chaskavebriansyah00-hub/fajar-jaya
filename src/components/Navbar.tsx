@@ -2,14 +2,14 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { businessConfig, navItems } from '@/config/business';
+import { businessConfig } from '@/config/business';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { openWhatsApp } from '@/utils/whatsapp';
 
 const defaultConsultMessage =
   'Halo Admin, saya ingin berkonsultasi mengenai layanan service.';
 
-// Khusus menu hamburger
+// Lima menu utama untuk hamburger
 const mobileNavItems = [
   { id: 'beranda', label: 'Beranda' },
   { id: 'layanan', label: 'Layanan' },
@@ -19,18 +19,8 @@ const mobileNavItems = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeSection = useActiveSection();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
@@ -71,7 +61,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Main Navbar */}
+      {/* MAIN NAVBAR */}
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -79,11 +69,11 @@ export default function Navbar() {
           duration: 0.6,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="fixed inset-x-0 top-0 z-50 border-b border-[#D1D5DB] bg-[#E5E7EB]/95 backdrop-blur-md transition-colors duration-300"
+        className="fixed inset-x-0 top-0 z-50 border-b border-[#D1D5DB] bg-[#E5E7EB]/95 backdrop-blur-md"
       >
         <nav className="container-editorial flex items-center justify-between gap-3 py-4 md:py-5">
 
-          {/* Logo */}
+          {/* LOGO */}
           <a
             href="#beranda"
             onClick={(e) => handleNavClick(e, 'beranda')}
@@ -97,60 +87,14 @@ export default function Navbar() {
             />
           </a>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden items-center gap-7 lg:flex">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative font-body text-[13px] tracking-wide-sm transition-colors duration-300 ${
-                    activeSection === item.id
-                      ? 'text-bronze'
-                      : 'text-espresso/80 hover:text-espresso'
-                  }`}
-                >
-                  {item.label}
+          {/* KANAN: WHATSAPP DAN HAMBURGER */}
+          <div className="flex shrink-0 items-center gap-3">
 
-                  <span
-                    className={`absolute -bottom-1.5 left-0 h-px bg-bronze transition-all duration-300 ${
-                      activeSection === item.id ? 'w-full' : 'w-0'
-                    }`}
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          {/* Desktop WhatsApp */}
-          <button
-            type="button"
-            onClick={() => openWhatsApp(defaultConsultMessage)}
-            className="hidden items-center gap-2 rounded-modern bg-[#16A34A] px-5 py-2.5 font-body text-[13px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-[#15803D] lg:inline-flex"
-          >
-            <img
-              src={businessConfig.whatsappLogo}
-              alt=""
-              className="h-4 w-4 object-contain"
-            />
-
-            <motion.span
-              animate={whatsappTextAnimation}
-              transition={whatsappTextTransition}
-              className="font-bold"
-            >
-              WhatsApp
-            </motion.span>
-          </button>
-
-          {/* Mobile Right Actions */}
-          <div className="flex shrink-0 items-center gap-2 lg:hidden">
-
-            {/* Mobile WhatsApp */}
+            {/* TOMBOL WHATSAPP */}
             <button
               type="button"
               onClick={() => openWhatsApp(defaultConsultMessage)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#16A34A] px-3 py-2.5 font-body text-[12px] font-semibold shadow-sm transition-colors hover:bg-[#15803D]"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#16A34A] px-3 py-2.5 font-body text-[12px] font-semibold shadow-sm transition-colors duration-300 hover:bg-[#15803D] md:px-5 md:text-[13px]"
             >
               <img
                 src={businessConfig.whatsappLogo}
@@ -167,24 +111,24 @@ export default function Navbar() {
               </motion.span>
             </button>
 
-            {/* Mobile Hamburger */}
+            {/* HAMBURGER - DESKTOP DAN MOBILE */}
             <button
               type="button"
-              className="flex flex-col items-end justify-center gap-1.5 p-2"
               onClick={() => setMobileOpen(true)}
+              className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-md border border-[#C9CDD2] bg-white/70 transition-colors hover:bg-white"
               aria-label="Buka menu"
               aria-expanded={mobileOpen}
             >
-              <span className="block h-0.5 w-6 bg-espresso" />
-              <span className="block h-0.5 w-5 bg-espresso" />
-              <span className="block h-0.5 w-6 bg-espresso" />
+              <span className="block h-[2px] w-6 rounded-full bg-[#173653]" />
+              <span className="block h-[2px] w-5 rounded-full bg-[#173653]" />
+              <span className="block h-[2px] w-6 rounded-full bg-[#173653]" />
             </button>
 
           </div>
         </nav>
       </motion.header>
 
-      {/* Full Screen Mobile Menu */}
+      {/* HAMBURGER MENU - DESKTOP DAN MOBILE */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -192,13 +136,13 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[60] flex flex-col bg-ivory lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-[#E5E7EB]"
           >
 
-            {/* Menu Header */}
-            <div className="flex flex-shrink-0 items-center justify-between border-b border-beige px-5 py-5 sm:px-7">
+            {/* HEADER MENU */}
+            <div className="flex flex-shrink-0 items-center justify-between border-b border-[#D1D5DB] px-5 py-5 md:px-10">
 
-              {/* Logo */}
+              {/* LOGO */}
               <a
                 href="#beranda"
                 onClick={(e) => handleNavClick(e, 'beranda')}
@@ -207,44 +151,44 @@ export default function Navbar() {
                 <img
                   src="/logo-logo-web.png"
                   alt="FAJAR JAYA SERVICE"
-                  className="h-10 w-auto max-w-[150px] object-contain"
+                  className="h-10 w-auto max-w-[150px] object-contain md:h-12"
                 />
               </a>
 
-              {/* Close Button */}
+              {/* TOMBOL TUTUP */}
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="p-2 text-espresso transition-colors hover:text-bronze"
+                className="flex h-10 w-10 items-center justify-center rounded-md border border-[#C9CDD2] bg-white/70 text-[#173653] transition-colors hover:bg-white hover:text-[#F97316]"
                 aria-label="Tutup menu"
               >
-                <X className="h-7 w-7" strokeWidth={1.7} />
+                <X className="h-6 w-6" strokeWidth={1.8} />
               </button>
 
             </div>
 
-            {/* Navigation Links: 5 Menu */}
-            <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-8 sm:px-8">
+            {/* DAFTAR MENU */}
+            <div className="flex flex-1 items-center justify-center overflow-y-auto px-6 py-8">
 
-              <ul className="mx-auto flex max-w-2xl flex-col gap-1">
+              <ul className="w-full max-w-xl">
 
-                {mobileNavItems.map((item, i) => (
+                {mobileNavItems.map((item, index) => (
                   <motion.li
                     key={item.id}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
-                      delay: 0.06 * i,
+                      delay: 0.06 * index,
                       duration: 0.35,
                     }}
                   >
                     <a
                       href={`#${item.id}`}
                       onClick={(e) => handleNavClick(e, item.id)}
-                      className={`block border-b border-beige/60 py-5 font-body text-lg transition-colors sm:text-xl ${
+                      className={`block border-b border-[#C9CDD2] py-5 text-center font-body text-lg transition-colors duration-300 md:py-6 md:text-2xl ${
                         activeSection === item.id
-                          ? 'font-semibold text-bronze'
-                          : 'text-espresso/85 hover:text-bronze'
+                          ? 'font-bold text-[#F97316]'
+                          : 'font-semibold text-[#173653] hover:text-[#F97316]'
                       }`}
                     >
                       {item.label}
@@ -253,6 +197,27 @@ export default function Navbar() {
                 ))}
 
               </ul>
+
+            </div>
+
+            {/* WHATSAPP DI BAGIAN BAWAH MENU */}
+            <div className="flex flex-shrink-0 justify-center border-t border-[#D1D5DB] px-5 py-5">
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  openWhatsApp(defaultConsultMessage);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#16A34A] px-7 py-3 font-body text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#15803D]"
+              >
+                <img
+                  src={businessConfig.whatsappLogo}
+                  alt=""
+                  className="h-5 w-5 object-contain"
+                />
+                Hubungi WhatsApp
+              </button>
 
             </div>
 
