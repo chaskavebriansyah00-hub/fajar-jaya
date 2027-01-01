@@ -33,6 +33,7 @@ export default function ServicesSection() {
       className="bg-[#F4F8FC] py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
+
         {/* JUDUL DAN DESKRIPSI */}
         <motion.div
           variants={staggerContainer(0.12, 0.08)}
@@ -71,7 +72,8 @@ export default function ServicesSection() {
         </motion.div>
 
         {/* KARTU LAYANAN */}
-        <div className="grid grid-cols-1 items-start gap-x-12 gap-y-12 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 md:gap-10">
+
           {services.map((service, index) => (
             <motion.article
               key={service.title}
@@ -79,27 +81,29 @@ export default function ServicesSection() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
-              className={`mx-auto w-full max-w-[430px] ${
+              className={`mx-auto flex h-full w-full max-w-[430px] flex-col overflow-hidden rounded-sm border border-[#222222] bg-white shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${
                 index === 2 ? 'md:col-span-2' : ''
               }`}
             >
-              {/* FOTO */}
-              <div className="relative z-0 w-full overflow-hidden bg-white">
+
+              {/* FOTO LAYANAN */}
+              <div className="w-full overflow-hidden bg-white">
                 <img
                   src={service.image}
                   alt={service.title}
-                  className="block h-auto w-full object-contain"
+                  className="block h-auto max-h-[260px] min-h-[180px] w-full object-cover object-center"
                   loading="lazy"
                 />
               </div>
 
-              {/* KOTAK DESKRIPSI ORANGE */}
-              <div className="relative z-10 mx-5 -mt-8 bg-[#FF9800] px-5 pb-6 pt-5 shadow-[0_8px_24px_rgba(20,48,75,0.10)] md:mx-5 md:px-6 md:pb-7">
+              {/* DESKRIPSI ORANGE */}
+              <div className="flex flex-1 flex-col bg-[#FF9800] px-5 py-6 md:px-6 md:py-7">
+
                 <h3 className="text-center text-[17px] font-bold text-black">
                   {service.title}
                 </h3>
 
-                <p className="mt-5 text-[13px] leading-[1.75] text-black md:text-sm">
+                <p className="mt-5 flex-1 text-[13px] leading-[1.75] text-black md:text-sm">
                   {service.description}
                 </p>
 
@@ -108,13 +112,15 @@ export default function ServicesSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppConversion()}
-                  className="mt-5 inline-block text-[11px] font-bold text-black transition-colors hover:text-white"
+                  className="mt-5 inline-block w-fit text-[11px] font-bold text-black transition-colors duration-200 hover:text-white"
                 >
                   → WHATSAPP
                 </a>
+
               </div>
             </motion.article>
           ))}
+
         </div>
       </div>
     </section>
