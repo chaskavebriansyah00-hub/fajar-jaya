@@ -1,6 +1,5 @@
 
-import { motion, useReducedMotion } from 'framer-motion';
-import { Phone } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { businessConfig } from '@/config/business';
 import { openWhatsApp } from '@/utils/whatsapp';
 
@@ -9,23 +8,7 @@ const defaultConsultMessage =
 
 const phoneNumber = '081586191177';
 
-const flashTransition = {
-  duration: 0.55,
-  repeat: Infinity,
-  repeatType: 'reverse' as const,
-  ease: 'easeInOut' as const,
-};
-
 export default function FloatingWhatsAppButton() {
-  const reduceMotion = useReducedMotion();
-
-  const flashAnimation = reduceMotion
-    ? {}
-    : {
-        backgroundColor: ['#F97316', '#FFFFFF'],
-        color: ['#FFFFFF', '#183D5C'],
-      };
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -36,31 +19,32 @@ export default function FloatingWhatsAppButton() {
       {/* Tombol Telepon */}
       <motion.a
         href={`tel:${phoneNumber}`}
-        animate={flashAnimation}
-        transition={flashTransition}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Telepon FAJAR JAYA SERVICE"
-        className="flex flex-[0_0_45%] items-center justify-center gap-2 rounded-lg px-3 py-3.5 font-body text-sm font-bold shadow-lg shadow-black/20 border border-orange-400/30"
+        className="flex flex-[0_0_45%] items-center justify-center gap-2 rounded-lg px-3 py-3.5 font-body text-sm font-bold shadow-lg shadow-black/20 border border-orange-400/30 bg-orange-500 text-white"
       >
-        <Phone className="h-5 w-5 shrink-0" strokeWidth={2.5} />
+        <img
+          src="/floating-tlp.gif"
+          alt=""
+          className="h-8 w-8 shrink-0 object-contain"
+        />
         <span>Telepon</span>
       </motion.a>
 
       {/* Tombol WhatsApp */}
       <motion.button
-        animate={flashAnimation}
-        transition={flashTransition}
+        type="button"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => openWhatsApp(defaultConsultMessage)}
         aria-label={`Hubungi ${businessConfig.name} melalui WhatsApp`}
-        className="flex flex-[0_0_45%] items-center justify-center gap-2 rounded-lg px-3 py-3.5 font-body text-sm font-bold shadow-lg shadow-black/20 border border-orange-400/30"
+        className="flex flex-[0_0_45%] items-center justify-center gap-2 rounded-lg px-3 py-3.5 font-body text-sm font-bold shadow-lg shadow-black/20 border border-green-500/30 bg-green-600 text-white"
       >
         <img
-          src={businessConfig.whatsappLogo}
+          src="/floating-wa.gif"
           alt=""
-          className="h-5 w-5 shrink-0 object-contain"
+          className="h-8 w-8 shrink-0 object-contain"
         />
         <span>WhatsApp</span>
       </motion.button>
