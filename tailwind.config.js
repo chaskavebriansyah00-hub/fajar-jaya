@@ -9,10 +9,21 @@ export default {
 
   theme: {
     extend: {
+      colors: {
+        ivory: '#EAF5FF',
+        espresso: '#183D5C',
+        bronze: '#F97316',
+      },
+
+      maxWidth: {
+        editorial: '1440px',
+      },
+
       fontFamily: {
-        sans: ['var(--font-sans)'],
-        display: ['var(--font-display)'],
-        body: ['var(--font-sans)'],
+        sans: ['var(--font-sans)', 'sans-serif'],
+        display: ['var(--font-display)', 'sans-serif'],
+        body: ['var(--font-sans)', 'sans-serif'],
+        serif: ['var(--font-display)', 'sans-serif'],
       },
 
       fontWeight: {
