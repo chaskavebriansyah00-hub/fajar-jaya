@@ -1,71 +1,145 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
+/* ==========================================
+   FAJAR JAYA SERVICE
+   GLOBAL TYPOGRAPHY - INTER
+========================================== */
 
-  body {
-    @apply bg-ivory text-espresso font-body;
-    font-feature-settings: "kern";
-  }
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Inter', sans-serif;
 
-  ::selection {
-    @apply bg-bronze/25 text-espresso;
-  }
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
-  }
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .editorial-label {
-    @apply font-body text-[11px] uppercase tracking-[0.25em] text-bronze font-semibold;
-  }
+/* ==========================================
+   GLOBAL RESET
+========================================== */
 
-  .container-editorial {
-    @apply mx-auto w-full max-w-editorial px-6 md:px-10 lg:px-16;
-  }
-
-  .heading-display {
-    font-family: '"Plus Jakarta Sans"', sans-serif;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
 }
-::-webkit-scrollbar-track {
-  background: #EAF5FF;
+
+/* ==========================================
+   ALL ELEMENTS FONT
+========================================== */
+
+*,
+*::before,
+*::after {
+  font-family: inherit;
 }
-::-webkit-scrollbar-thumb {
-  background: #398BCB;
-  border-radius: 9999px;
+
+/* Form elements */
+button,
+input,
+textarea,
+select,
+option {
+  font-family: var(--font-sans);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #2B7AB8;
+
+/* ==========================================
+   HEADING FONT
+========================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
 }
+
+/* ==========================================
+   FONT WEIGHT
+========================================== */
+
+.font-light {
+  font-weight: 300;
+}
+
+.font-normal {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* ==========================================
+   FONT FAMILY UTILITIES
+========================================== */
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* ==========================================
+   BUTTON TYPOGRAPHY
+========================================== */
+
+button {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================
+   INPUT TYPOGRAPHY
+========================================== */
+
+input,
+textarea,
+select {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* ==========================================
+   SMOOTH SCROLL
+========================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
   }
 }
