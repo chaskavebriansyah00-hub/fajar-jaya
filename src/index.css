@@ -1,16 +1,28 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* =====================================
+   GLOBAL FONT - INTER
+===================================== */
+
+:root {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Inter', sans-serif;
+}
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-sans);
   }
 
   body {
-    @apply bg-ivory text-espresso font-body;
+    @apply bg-ivory text-espresso;
+    font-family: var(--font-sans);
     font-feature-settings: "kern";
   }
 
@@ -19,13 +31,14 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    font-family: var(--font-display);
   }
 }
 
 @layer utilities {
   .editorial-label {
-    @apply font-body text-[11px] uppercase tracking-[0.25em] text-bronze font-semibold;
+    @apply text-[11px] uppercase tracking-[0.25em] text-bronze font-semibold;
+    font-family: var(--font-sans);
   }
 
   .container-editorial {
@@ -33,10 +46,16 @@
   }
 
   .heading-display {
-    font-family: '"Plus Jakarta Sans"', sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.02em;
+  }
+
+  /* Pastikan utility font lama memakai Inter */
+  .font-body,
+  .font-serif {
+    font-family: var(--font-sans);
   }
 
   .text-balance {
@@ -48,13 +67,16 @@
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: #EAF5FF;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #398BCB;
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #2B7AB8;
 }
@@ -63,6 +85,7 @@
   html {
     scroll-behavior: auto;
   }
+
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
