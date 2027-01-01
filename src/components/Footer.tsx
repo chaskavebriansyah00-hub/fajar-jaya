@@ -4,23 +4,9 @@ import {
   MapPin,
   Clock,
   ArrowUpRight,
+  FileText,
 } from 'lucide-react';
 import { trackWhatsAppConversion } from '@/utils/whatsapp';
-
-const services = [
-  'Cuci AC',
-  'Service AC',
-  'Pasang AC',
-  'Bongkar AC',
-  'Relokasi Outdoor AC',
-  'Relokasi Indoor AC',
-  'AC Tidak Dingin',
-  'AC Mati',
-  'AC Bocor',
-  'Tambah Freon AC',
-  'Isi Ulang Freon AC',
-  'Perawatan AC',
-];
 
 const phoneNumber = '081586191177';
 const whatsappNumber = '6281586191177';
@@ -31,127 +17,201 @@ const whatsappMessage = encodeURIComponent(
 
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
+const serviceAreas = [
+  {
+    region: 'DKI Jakarta',
+    locations: [
+      'Jakarta Selatan',
+      'Jakarta Timur',
+      'Jakarta Barat',
+      'Jakarta Utara',
+      'Jakarta Pusat',
+    ],
+  },
+  {
+    region: 'Banten',
+    locations: [
+      'Tangerang Selatan',
+      'Kota Tangerang',
+      'Kabupaten Tangerang',
+    ],
+  },
+  {
+    region: 'Jawa Barat',
+    locations: [
+      'Bekasi',
+      'Depok',
+      'Bogor',
+    ],
+  },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-[#173F5C] text-white">
+    <footer className="bg-[#252525] text-white">
 
-      <div className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-16">
+      <div className="mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-14">
 
-        <div className="grid gap-12 lg:grid-cols-12">
+        {/* IDENTITAS PERUSAHAAN */}
+        <div className="flex flex-col items-center text-center">
 
-          {/* INFORMASI PERUSAHAAN */}
-          <div className="lg:col-span-4">
+          <h2 className="text-lg font-extrabold tracking-wide text-white md:text-xl">
+            FAJAR JAYA SERVICE
+          </h2>
 
-            <div className="mb-6 flex items-center gap-3">
+          <p className="mt-3 max-w-md text-xs leading-6 text-gray-300">
+            Melayani kebutuhan service AC dengan teknisi profesional,
+            pelayanan terpercaya, dan pengerjaan yang teliti.
+          </p>
 
-              <img
-                src="/logo-logo-web.png"
-                alt="Fajar Jaya Service"
-                className="h-12 w-auto max-w-[150px] object-contain"
-              />
+          <div className="mt-4 h-[3px] w-10 bg-[#E8B936]" />
 
-              <span className="text-sm font-bold tracking-wide">
-                FAJAR JAYA SERVICE
-              </span>
+        </div>
 
-            </div>
+        {/* GARIS PEMISAH */}
+        <div className="my-6 border-t border-white/20" />
 
-            <p className="max-w-sm text-sm leading-7 text-blue-100/80">
-              Fajar Jaya Service melayani jasa cuci, service,
-              perawatan, pemasangan, dan perbaikan AC dengan
-              tenaga teknisi profesional. Kami mengutamakan
-              kualitas pengerjaan dan kepuasan pelanggan.
-            </p>
+        {/* AREA LAYANAN */}
+        <div>
 
-            <div className="mt-6 space-y-4">
+          <h3 className="mb-8 text-center text-xs font-extrabold tracking-[0.2em] text-white">
+            AREA LAYANAN
+          </h3>
 
-              <a
-                href={`tel:${phoneNumber}`}
-                className="flex items-center gap-3 text-sm text-blue-100 transition-colors hover:text-white"
-              >
-                <Phone size={17} className="text-[#72BCEB]" />
-                {phoneNumber}
-              </a>
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-8">
 
-              <div className="flex items-center gap-3 text-sm text-blue-100">
-                <MapPin size={17} className="text-[#72BCEB]" />
-                Melayani wilayah Jabodetabek
+            {serviceAreas.map((area) => (
+              <div key={area.region}>
+
+                <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
+                  <MapPin
+                    size={15}
+                    className="shrink-0 fill-[#E64B35] text-[#E64B35]"
+                  />
+                  {area.region}
+                </h4>
+
+                <ul className="space-y-2 pl-1">
+
+                  {area.locations.map((location) => (
+                    <li
+                      key={location}
+                      className="flex items-start gap-2 text-xs leading-5 text-gray-300"
+                    >
+                      <span className="mt-0.5 text-[#E64B6A]">›</span>
+                      <span>Service AC {location}</span>
+                    </li>
+                  ))}
+
+                </ul>
+
               </div>
+            ))}
 
-              <div className="flex items-center gap-3 text-sm text-blue-100">
-                <Clock size={17} className="text-[#72BCEB]" />
-                Siap melayani kebutuhan AC Anda
-              </div>
-
-            </div>
           </div>
 
-          {/* DAFTAR LAYANAN */}
-          <div className="lg:col-span-8">
+        </div>
 
-            <h3 className="mb-6 text-sm font-extrabold tracking-[0.18em]">
-              LAYANAN KAMI
+        {/* GARIS PEMISAH */}
+        <div className="my-8 border-t border-white/20" />
+
+        {/* KONTAK DAN GARANSI */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+
+          {/* HUBUNGI KAMI */}
+          <div>
+
+            <h3 className="mb-5 flex items-center gap-2 text-xs font-extrabold tracking-wide text-white">
+              <Phone size={15} className="text-[#E64B6A]" />
+              HUBUNGI KAMI
             </h3>
 
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+            <div className="space-y-4">
 
-              {services.map((service) => (
+              <div>
+                <p className="mb-1 flex items-center gap-2 text-[11px] font-bold text-gray-300">
+                  <Phone size={13} className="text-[#E64B6A]" />
+                  TELEPON
+                </p>
+
                 <a
-                  key={service}
-                  href="#harga"
-                  className="group flex items-center gap-2 text-sm text-blue-100/85 transition-colors hover:text-white"
+                  href={`tel:${phoneNumber}`}
+                  className="pl-5 text-xs text-white transition-colors hover:text-[#E8B936]"
                 >
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#72BCEB]" />
-                  <span>{service}</span>
+                  {phoneNumber}
                 </a>
-              ))}
+              </div>
 
-            </div>
+              <div>
+                <p className="mb-1 flex items-center gap-2 text-[11px] font-bold text-gray-300">
+                  <MapPin size={13} className="text-[#E64B6A]" />
+                  WILAYAH LAYANAN
+                </p>
 
-            {/* CTA */}
-            <div className="mt-8 rounded-xl border border-white/10 bg-white/5 p-5">
+                <p className="pl-5 text-xs text-white">
+                  Jabodetabek
+                </p>
+              </div>
 
-              <h4 className="text-sm font-bold text-white">
-                Butuh Bantuan Service AC?
-              </h4>
+              <div>
+                <p className="mb-1 flex items-center gap-2 text-[11px] font-bold text-gray-300">
+                  <Clock size={13} className="text-[#E64B6A]" />
+                  PELAYANAN
+                </p>
 
-              <p className="mt-2 text-xs leading-6 text-blue-100/75">
-                Konsultasikan masalah AC Anda bersama tim
-                Fajar Jaya Service.
-              </p>
+                <p className="pl-5 text-xs text-white">
+                  Siap melayani kebutuhan AC Anda
+                </p>
+              </div>
 
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppConversion()}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#438FCB] px-5 py-3 text-xs font-bold text-white transition-all hover:bg-[#327FB9] hover:shadow-lg"
+                className="mt-2 inline-flex items-center gap-2 rounded-md bg-[#438FCB] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#327FB9]"
               >
-                Hubungi Kami
-                <ArrowUpRight size={15} />
+                Hubungi WhatsApp
+                <ArrowUpRight size={14} />
               </a>
 
             </div>
 
           </div>
 
-        </div>
+          {/* KETENTUAN GARANSI */}
+          <div>
 
-        {/* COPYRIGHT */}
-        <div className="mt-12 border-t border-white/15 pt-6">
+            <h3 className="mb-5 flex items-center gap-2 text-xs font-extrabold tracking-wide text-white">
+              <FileText size={15} className="text-gray-300" />
+              KETENTUAN GARANSI
+            </h3>
 
-          <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-
-            <p className="text-xs text-blue-100/70">
-              © {new Date().getFullYear()} FAJAR JAYA SERVICE.
-              All Rights Reserved.
-            </p>
-
-            <p className="text-xs font-semibold text-blue-100">
-              By Fajar Jaya Service
+            <p className="text-xs leading-6 text-gray-300">
+              Ketentuan garansi layanan menyesuaikan jenis pekerjaan
+              dan komponen yang ditangani. Informasi mengenai masa
+              berlaku serta cakupan garansi akan disampaikan sebelum
+              pengerjaan dilakukan.
             </p>
 
           </div>
+
+        </div>
+
+        {/* GARIS PEMISAH */}
+        <div className="my-7 border-t border-white/20" />
+
+        {/* COPYRIGHT */}
+        <div className="text-center">
+
+          <p className="text-[11px] text-gray-400">
+            © {new Date().getFullYear()} FAJAR JAYA SERVICE.
+            All Rights Reserved.
+          </p>
+
+          <p className="mt-2 text-[11px] font-semibold text-gray-300">
+            By Fajar Jaya Service
+          </p>
 
         </div>
 
