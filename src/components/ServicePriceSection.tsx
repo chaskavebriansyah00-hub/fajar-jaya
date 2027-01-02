@@ -4,9 +4,9 @@ import { fadeUp, viewportOnce } from '@/utils/animations';
 import { trackWhatsAppConversion } from '@/utils/whatsapp';
 
 const services = [
-  { name: 'Cuci AC 0,5–1 PK', price: 'Rp 100.000' },
-  { name: 'Cuci AC 1,5–2 PK', price: 'Rp 150.000' },
-  { name: 'Cuci AC Inverter 0,5–2 PK', price: 'Rp 200.000' },
+  { name: 'Cuci AC 0,5–1 PK', price: 'Rp 150.000' },
+  { name: 'Cuci AC 1,5–2 PK', price: 'Rp 200.000' },
+  { name: 'Cuci AC Inverter 0,5–2 PK', price: 'Rp 250.000' },
   { name: 'Cuci AC Standing 0,5–2 PK', price: 'Rp 200.000' },
   { name: 'Cuci AC Cassette 0,5–2 PK', price: 'Rp 250.000' },
   { name: 'Cuci AC Central 0,5–2 PK', price: 'Rp 275.000' },
