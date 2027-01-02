@@ -1,4 +1,3 @@
-
 import { motion } from 'framer-motion';
 import { Settings } from 'lucide-react';
 import { fadeUp } from '@/utils/animations';
@@ -15,21 +14,21 @@ type Service = {
 const services: Service[] = [
   {
     name: 'Cuci AC 0,5–1 PK',
-    price: 'Rp 100.000',
+    price: 'Rp 150.000',
     unit: 'Ukuran 0,5–1 PK',
     description: 'Pembersihan AC untuk membantu menjaga kebersihan unit dan sirkulasi udara agar tetap optimal.',
     details: ['Pembersihan filter udara', 'Pembersihan evaporator', 'Pembersihan blower indoor', 'Pembersihan saluran pembuangan', 'Pemeriksaan kondisi unit'],
   },
   {
     name: 'Cuci AC 1,5–2 PK',
-    price: 'Rp 150.000',
+    price: 'Rp 200.000',
     unit: 'Ukuran 1,5–2 PK',
     description: 'Perawatan kebersihan AC berkapasitas besar untuk membantu menjaga performa pendinginan.',
     details: ['Pembersihan filter udara', 'Pembersihan evaporator', 'Pembersihan blower indoor', 'Pembersihan saluran pembuangan', 'Pemeriksaan kondisi unit'],
   },
   {
     name: 'Cuci AC Inverter 0,5–2 PK',
-    price: 'Rp 200.000',
+    price: 'Rp 250.000',
     unit: 'Ukuran 0,5–2 PK',
     description: 'Pembersihan unit AC inverter dengan memperhatikan komponen dan sistem elektroniknya.',
     details: ['Pembersihan filter udara', 'Pembersihan evaporator', 'Pembersihan blower indoor', 'Pemeriksaan saluran pembuangan', 'Pemeriksaan kondisi unit inverter'],
@@ -412,11 +411,8 @@ export default function ServiceCardsSection() {
                       key={detail}
                       className="flex items-start gap-2 border-b border-[#E8EDF2] py-2.5 text-xs leading-[1.5] text-[#5D6B78] last:border-b-0"
                     >
-                      <span
-                        className="mt-px shrink-0 font-extrabold"
-                        style={{ color: accent }}
-                      >
-                        ✓
+                      <span className="mt-px shrink-0">
+                        ✅️
                       </span>
                       <span>{detail}</span>
                     </li>
