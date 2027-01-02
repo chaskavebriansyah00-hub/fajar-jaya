@@ -6,14 +6,16 @@ import { fadeUp, viewportOnce } from '@/utils/animations';
 
 const faqs = [
   {
-    question: 'Apakah Fajar Jaya Service melayani service AC ke rumah?',
+    question: 'Apakah ada minimal pemesanan layanan?',
     answer:
-      'Ya, kami menyediakan layanan service AC panggilan untuk rumah, apartemen, kantor, toko, dan bangunan komersial. Teknisi kami siap datang ke lokasi sesuai jadwal yang disepakati.',
+      'Khusus layanan cuci AC, minimal pemesanan adalah 2 unit dalam satu lokasi kunjungan. Untuk layanan lainnya, pemesanan dapat dilakukan mulai dari 1 unit atau sesuai jenis pekerjaan.',
   },
   {
-    question: 'Layanan AC apa saja yang tersedia?',
+    question: 'Apakah jasa teknisi sudah termasuk dalam biaya layanan perbaikan AC?',
     answer:
-      'Kami melayani cuci AC, service dan perbaikan AC, pemasangan AC, bongkar AC, bongkar pasang AC, relokasi indoor dan outdoor, serta penanganan AC tidak dingin, AC mati, dan kebocoran air.',
+      'Jasa teknisi dihitung secara terpisah dari biaya layanan perbaikan AC. Biaya jasa merupakan kompensasi atas tenaga dan proses pengerjaan yang dilakukan oleh teknisi. Dengan demikian, biaya jasa teknisi dan biaya layanan perbaikan memiliki perhitungan tersendiri sesuai jenis pekerjaan yang dilakukan.
+
+.',
   },
   {
     question: 'Apakah Fajar Jaya Service menerima semua merek AC?',
