@@ -13,9 +13,7 @@ const faqs = [
   {
     question: 'Apakah jasa teknisi sudah termasuk dalam biaya layanan perbaikan AC?',
     answer:
-      'Jasa teknisi dihitung secara terpisah dari biaya layanan perbaikan AC. Biaya jasa merupakan kompensasi atas tenaga dan proses pengerjaan yang dilakukan oleh teknisi. Dengan demikian, biaya jasa teknisi dan biaya layanan perbaikan memiliki perhitungan tersendiri sesuai jenis pekerjaan yang dilakukan.
-
-.',
+      'Jasa teknisi dihitung secara terpisah dari biaya layanan perbaikan AC. Biaya jasa merupakan kompensasi atas tenaga dan proses pengerjaan yang dilakukan oleh teknisi. Dengan demikian, biaya jasa teknisi dan biaya layanan perbaikan memiliki perhitungan tersendiri sesuai jenis pekerjaan yang dilakukan.',
   },
   {
     question: 'Apakah Fajar Jaya Service menerima semua merek AC?',
@@ -72,7 +70,7 @@ export default function FAQSection() {
 
       <div className="container-editorial relative">
 
-        {/* Judul FAQ di bagian atas */}
+        {/* Judul FAQ */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -102,7 +100,7 @@ export default function FAQSection() {
           </p>
         </motion.div>
 
-        {/* FAQ Accordion satu kolom */}
+        {/* FAQ Accordion */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
